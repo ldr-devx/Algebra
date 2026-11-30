@@ -82,7 +82,11 @@ const MENU = [
   { tab: 'abseq', n: 13, t: 'Ecuaciones de valor absoluto', s: 'Las dos puertas espejo', tot: 8, get: () => psz('ae') },
   { tab: 'absineq', n: 14, t: 'Desigualdades de valor absoluto', s: 'La frontera con eco', tot: 8, get: () => psz('ad') },
   { tab: 'sistelim', n: 15, t: 'Sistemas lineales: eliminación', s: 'Cancelar el ingrediente', tot: 7, get: () => psz('se') },
-  { tab: 'sistsust', n: 16, t: 'Sistemas lineales: sustitución', s: 'La pieza que entra en la otra máquina', tot: 7, get: () => psz('ss') }
+  { tab: 'sistsust', n: 16, t: 'Sistemas lineales: sustitución', s: 'La pieza que entra en la otra máquina', tot: 7, get: () => psz('ss') },
+  { tab: 'graficar', n: 17, t: 'Graficar rectas', s: 'Tema 3-2 · tabla, puntos y recta', tot: 6, get: () => psz('gr') },
+  { tab: 'tasa', n: 18, t: 'Tasa de cambio y modelos', s: 'Temas 3-4 y 4-2 · predecir con y = mx + b', tot: 7, get: () => psz('tc') },
+  { tab: 'repaso2', n: '★', t: 'Repaso 2', s: 'Misiones 7 a 18 mezcladas', tot: 0, get: () => 0 },
+  { tab: 'examen2', n: '📝', t: 'Examen 2', s: 'Misiones 7 a 18, al estilo examen', tot: 0, get: () => 0 }
 ];
 function renderMenu() {
   const grid = $('#menu-grid'); if (!grid) return;
@@ -97,7 +101,7 @@ function renderMenu() {
 }
 
 /* ---------- pestañas ---------- */
-const TABS = ['inicio', 'desigualdades', 'ecuaciones', 'funciones', 'varios', 'pendiente', 'estandar', 'repaso1', 'examen1', 'rectas', 'orden', 'exponentes', 'conjuntos', 'racionales', 'compuestas', 'abseq', 'absineq', 'sistelim', 'sistsust'];
+const TABS = ['inicio', 'desigualdades', 'ecuaciones', 'funciones', 'varios', 'pendiente', 'estandar', 'repaso1', 'examen1', 'rectas', 'orden', 'exponentes', 'conjuntos', 'racionales', 'compuestas', 'abseq', 'absineq', 'sistelim', 'sistsust', 'graficar', 'tasa', 'repaso2', 'examen2'];
 function showTab(id) {
   if (!TABS.includes(id)) id = 'inicio';
   if (id === 'inicio') renderMenu();

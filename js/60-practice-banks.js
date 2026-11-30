@@ -616,6 +616,102 @@ function bankSistSust(r) {
   return prBuild(r, [[16, sysSolveEx], [8, subReady], [6, subPlug], [6, subSolveFull]]);
 }
 
+/* ---------- sí / no con orden fijo ---------- */
+function exYN(q, yes, expl) {
+  const choices = ['Sí', 'No'], correct = yes ? 0 : 1;
+  return { q, choices, correct, canon: choices[correct], expl, check: v => (+v[0] === correct ? pOk() : pNo('Esa no es. Sustituye y compara los dos lados.')) };
+}
+const pTbl = (hx, hy, rows) => `<table class="tbl pr-tbl"><thead><tr><th>${hx}</th><th>${hy}</th></tr></thead><tbody>${rows.map(([x, y]) => `<tr><td>${pNg(x)}</td><td>${pNg(y)}</td></tr>`).join('')}</tbody></table>`;
+
+/* ======================================================
+   17 · GRAFICAR RECTAS CON UNA TABLA (3-2)
+   ====================================================== */
+function bankGraficar(r) {
+  const sgn = r => (r() < .5 ? -1 : 1);
+  const pickLine = r => {
+    if (r() < .3) { const d = prPick(r, [2, 3]); return { m: Q(prInt(r, 1, 3) * sgn(r), d), d }; }
+    return { m: Q(prInt(r, 1, 4) * sgn(r)), d: 1 };
+  };
+  const tableY = (r, i) => {
+    const { m, d } = pickLine(r), b = Q(prInt(r, -6, 6)), x = d * prInt(r, -3, 3), y = m.mul(Q(x)).add(b);
+    return exNum(`Completa la tabla de la recta <b>${lineText(m, b)}</b>: si x = ${pNg(x)}, ¿cuánto vale y?`, y, `Sustituye x = ${pNg(x)}: y = ${qs(m)}·(${pNg(x)}) ${b.n < 0 ? '−' : '+'} ${qs(absQ(b))} = ${qs(y)}.`);
+  };
+  const onLine = (r, i) => {
+    const m = prInt(r, 1, 4) * sgn(r), b = prInt(r, -6, 6), x = prInt(r, -4, 4), yes = i % 2 === 0;
+    const y = m * x + b + (yes ? 0 : prPick(r, [-2, -1, 1, 2]));
+    return exYN(`¿El punto <b>(${pNg(x)}, ${pNg(y)})</b> está sobre la recta <b>${lineText(Q(m), Q(b))}</b>?`, yes, `Sustituye x = ${pNg(x)}: y = ${pNg(m)}·(${pNg(x)}) ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${pNg(m * x + b)}. ${yes ? 'Coincide con' : 'No coincide con'} y = ${pNg(y)}.`);
+  };
+  const pickTable = (r, i) => {
+    let m, b; do { m = prInt(r, 2, 4) * sgn(r); b = prInt(r, -5, 5); } while (b === 0 || Math.abs(b) === Math.abs(m));
+    const xs = [-1, 0, 1, 2], row = (mm, bb) => xs.map(x => `(${pNg(x)}, ${pNg(mm * x + bb)})`).join('  ');
+    return exChoice(r, `¿Qué lista de puntos sale de la tabla de <b>${lineText(Q(m), Q(b))}</b>?`, [row(m, b), row(b, m), row(-m, b), row(m, -b)], `Con x = 0 sale y = ${pNg(b)} (el intercepto) y por cada 1 que sube x, y cambia ${pNg(m)}.`);
+  };
+  const fromStd = (r, i) => {
+    const B = prPick(r, [1, 1, 2, 3, -1]), m = prInt(r, 1, 4) * sgn(r), b = prInt(r, -6, 6), A = -m * B, C = b * B;
+    return exTwo(`Para graficar <b>${pStd(A, B, C)}</b> con una tabla, primero despeja y. Queda y = mx + b. ¿Cuánto valen m y b?`, ['m', 'b'], [Q(m), Q(b)], `${A === 0 ? '' : `Pasa ${pLin(A, 0, 'x')} al otro lado`}${B !== 1 ? ` y divide todo entre ${pNg(B)}` : ''}: y = ${pLin(m, b, 'x')}.`);
+  };
+  const eqFromPts = (r, i) => {
+    let m, b; do { m = prInt(r, 1, 4) * sgn(r); b = prInt(r, -5, 5); } while (b === 0 || Math.abs(b) === Math.abs(m));
+    return exChoice(r, `Una tabla dice: (0, ${pNg(b)}), (1, ${pNg(m + b)}), (2, ${pNg(2 * m + b)}). ¿Qué recta graficaste?`, [lineText(Q(m), Q(b)), lineText(Q(b), Q(m)), lineText(Q(-m), Q(b)), lineText(Q(m), Q(m + b))], `En x = 0, y = ${pNg(b)}: ese es b. Cada vez que x sube 1, y cambia ${pNg(m)}: esa es m.`);
+  };
+  const missingX = (r, i) => {
+    const m = prInt(r, 2, 5) * sgn(r), b = prInt(r, -8, 8), x = prInt(r, -5, 6), y = m * x + b;
+    return exNum(`En la tabla de <b>${lineText(Q(m), Q(b))}</b> falta la x de la fila con y = ${pNg(y)}. ¿Cuánto vale x?`, Q(x), `${pNg(y)} = ${pLin(m, b, 'x')} → ${pNg(y - b)} = ${pNg(m)}x → x = ${pNg(x)}.`);
+  };
+  return prBuild(r, [[8, tableY], [8, onLine], [6, pickTable], [6, fromStd], [4, eqFromPts], [4, missingX]]);
+}
+
+/* ======================================================
+   18 · TASA DE CAMBIO Y MODELOS (3-4 y 4-2)
+   ====================================================== */
+const TC_CTX = [
+  { up: true, xu: 'hora', xp: 'horas', yu: 'km', at: (x, y) => `a las ${x} horas un tren está a ${y} km de la estación`, st: (b, a) => `Un tren sale a ${b} km de la estación y se aleja ${a} km cada hora`, mr: [40, 90], br: [0, 60] },
+  { up: true, xu: 'semana', xp: 'semanas', yu: 'dólares', at: (x, y) => `en la semana ${x} tu alcancía tiene $${y}`, st: (b, a) => `Tu alcancía empieza con $${b} y cada semana le metes $${a}`, mr: [2, 15], br: [5, 40] },
+  { up: false, xu: 'minuto', xp: 'minutos', yu: 'litros', at: (x, y) => `a los ${x} minutos un tanque tiene ${y} litros`, st: (b, a) => `Un tanque tiene ${b} litros y se vacía ${a} litros por minuto`, mr: [4, 20], br: [0, 40] },
+  { up: true, xu: 'día', xp: 'días', yu: 'cm', at: (x, y) => `a los ${x} días una planta mide ${y} cm`, st: (b, a) => `Una planta mide ${b} cm y crece ${a} cm por día`, mr: [1, 6], br: [2, 20] },
+  { up: false, xu: 'hora', xp: 'horas', yu: '%', at: (x, y) => `a las ${x} horas la batería del celular marca ${y}%`, st: (b, a) => `La batería del celular está al ${b}% y baja ${a}% cada hora`, mr: [2, 6], br: [0, 30], cap: 100 },
+  { up: true, xu: 'nivel', xp: 'niveles', yu: 'monedas', at: (x, y) => `al terminar el nivel ${x} tienes ${y} monedas`, st: (b, a) => `Empiezas el juego con ${b} monedas y ganas ${a} por nivel`, mr: [5, 30], br: [0, 50] }
+];
+const cap1 = s => s[0].toUpperCase() + s.slice(1);
+function tcCtx(r) {
+  const c = prPick(r, TC_CTX), a = prInt(r, c.mr[0], c.mr[1]);
+  let b = prInt(r, c.br[0], c.br[1]);
+  if (!c.up) b = c.cap ? Math.min(c.cap, a * 10 + b) : a * 12 + b;
+  return { c, a, m: c.up ? a : -a, b };
+}
+function bankTasa(r) {
+  const rate2 = (r, i) => {
+    const { c, m, b } = tcCtx(r), x1 = prInt(r, 2, 4), x2 = x1 + prInt(r, 2, 5), y1 = m * x1 + b, y2 = m * x2 + b;
+    return exNum(`${cap1(c.at(x1, y1))}, y ${c.at(x2, y2)}. ¿Cuál es la tasa de cambio, en ${c.yu} por ${c.xu}?`, Q(m), `Tasa = (${pNg(y2)} − ${pNg(y1)}) ÷ (${x2} − ${x1}) = ${pNg(y2 - y1)} ÷ ${x2 - x1} = ${pNg(m)} ${c.yu} por ${c.xu}.${m < 0 ? ' Es negativa porque la cantidad baja.' : ''}`);
+  };
+  const rateTbl = (r, i) => {
+    const { c, m, b } = tcCtx(r), xs = [0, prInt(r, 1, 2), prInt(r, 3, 4), prInt(r, 5, 7)], rows = xs.map(x => [x, m * x + b]);
+    const [x1, y1] = rows[1], [x2, y2] = rows[3];
+    return exNum(`La tabla muestra ${c.yu} según ${c.xp}:${pTbl(c.xp, c.yu, rows)}¿Cuál es la tasa de cambio, en ${c.yu} por ${c.xu}?`, Q(m), `Elige dos filas, por ejemplo (${x1}, ${pNg(y1)}) y (${x2}, ${pNg(y2)}): (${pNg(y2)} − ${pNg(y1)}) ÷ (${x2} − ${x1}) = ${pNg(m)}. Ojo: los saltos de x no son de 1 en 1.`);
+  };
+  const isLinear = (r, i) => {
+    const m = prInt(r, 2, 9) * (r() < .5 ? -1 : 1), b = prInt(r, 10, 60), xs = [0, 1, 2, 3, 4], yes = i % 2 === 0;
+    const ys = xs.map(x => m * x + b); if (!yes) ys[prInt(r, 2, 3)] += prPick(r, [-3, -2, 2, 3]);
+    const diffs = ys.slice(1).map((y, k) => y - ys[k]);
+    return exYN(`¿Esta tabla muestra una relación lineal (con tasa de cambio constante)?${pTbl('x', 'y', xs.map((x, k) => [x, ys[k]]))}`, yes, `Los cambios de y en cada paso son ${diffs.map(pNg).join(', ')}. ${yes ? 'Siempre iguales: es lineal.' : 'No son todos iguales: no es lineal.'}`);
+  };
+  const model = (r, i) => {
+    const { c, a, m, b } = tcCtx(r);
+    if (i % 2 === 0) return exTwo(`${c.st(b, a)}. Escribe el modelo y = mx + b, con x = ${c.xp} e y = ${c.yu}. ¿Cuánto valen m y b?`, ['m', 'b'], [Q(m), Q(b)], `m es lo que cambia cada ${c.xu}: ${pNg(m)}${m < 0 ? ' (negativa porque baja)' : ''}. b es lo que hay al inicio: ${b}. Modelo: y = ${pLin(m, b, 'x')}.`);
+    const x1 = prInt(r, 2, 4), x2 = x1 + prInt(r, 1, 4), y1 = m * x1 + b, y2 = m * x2 + b;
+    return exTwo(`${cap1(c.at(x1, y1))}, y ${c.at(x2, y2)}. Escribe el modelo y = mx + b. ¿Cuánto valen m y b?`, ['m', 'b'], [Q(m), Q(b)], `m = (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${pNg(m)}. b = ${y1} − (${pNg(m)})(${x1}) = ${b}. Modelo: y = ${pLin(m, b, 'x')}.`);
+  };
+  const predict = (r, i) => {
+    const { c, a, m, b } = tcCtx(r); let x = prInt(r, 4, 12); if (m * x + b < 0) x = Math.floor(b / a);
+    return exNum(`${c.st(b, a)}. Según el modelo y = ${pLin(m, b, 'x')}, ¿cuánto valdrá y (en ${c.yu}) después de ${x} ${c.xp}?`, Q(m * x + b), `Sustituye x = ${x}: y = ${pNg(m)}(${x}) + ${b} = ${pNg(m * x + b)} ${c.yu}.`);
+  };
+  const inverse = (r, i) => {
+    const { c, a, m, b } = tcCtx(r), x = c.up ? prInt(r, 3, 12) : prInt(r, 2, Math.max(2, Math.floor(b / a))), y = m * x + b;
+    return exNum(`${c.st(b, a)}. ¿Después de cuántos ${c.xp} y valdrá exactamente ${y} ${c.yu}?`, Q(x), `Modelo: y = ${pLin(m, b, 'x')}. Iguala: ${y} = ${pLin(m, b, 'x')} → ${pNg(y - b)} = ${pNg(m)}x → x = ${x}.`);
+  };
+  return prBuild(r, [[8, rate2], [6, rateTbl], [4, isLinear], [8, model], [6, predict], [4, inverse]]);
+}
+
 /* ---------- registro ---------- */
 const BANKS = {
   desigualdades: bankDesigualdades(prRng(1101)), ecuaciones: bankEcuaciones(prRng(1202)), funciones: bankFunciones(prRng(1303)),
@@ -623,7 +719,8 @@ const BANKS = {
   rectas: bankRectas(prRng(1707)), orden: bankOrden(prRng(1808)), exponentes: bankExponentes(prRng(1909)),
   conjuntos: bankConjuntos(prRng(2010)), racionales: bankRacionales(prRng(2111)),
   compuestas: bankCompuestas(prRng(2212)), abseq: bankAbsEcuaciones(prRng(2313)), absineq: bankAbsDesigualdades(prRng(2414)),
-  sistelim: bankSistElim(prRng(2515)), sistsust: bankSistSust(prRng(2616))
+  sistelim: bankSistElim(prRng(2515)), sistsust: bankSistSust(prRng(2616)),
+  graficar: bankGraficar(prRng(2717)), tasa: bankTasa(prRng(2818))
 };
 
 /* ======================================================
@@ -658,3 +755,25 @@ function bankExamen1() {
   return out;
 }
 BANKS.examen1 = bankExamen1();
+
+/* ======================================================
+   REPASO 2 y EXAMEN 2 · mezcla de las misiones 7 a 18
+   Cada banco se mezcla UNA sola vez con la misma semilla:
+   el repaso toma los ejercicios 1-3 y el examen los 4-6,
+   así el examen nunca repite preguntas del repaso.
+   ====================================================== */
+const MIX2_TOPICS = ['rectas', 'orden', 'exponentes', 'conjuntos', 'racionales', 'compuestas', 'abseq', 'absineq', 'sistelim', 'sistsust', 'graficar', 'tasa'];
+const MIX2_NAMES = {
+  rectas: '7 · Paralelas y perpendiculares', orden: '8 · Orden de operaciones', exponentes: '9 · Exponentes', conjuntos: '10 · Conjuntos',
+  racionales: '11 · Racionales', compuestas: '12 · Compuestas', abseq: '13 · Ecuaciones |x|', absineq: '14 · Desigualdades |x|',
+  sistelim: '15 · Sistemas: eliminación', sistsust: '16 · Sistemas: sustitución', graficar: '17 · Graficar rectas', tasa: '18 · Tasa de cambio'
+};
+function bankMix2(offset, perTopic = 3) {
+  const r = prRng(3214);
+  const picked = MIX2_TOPICS.map(t => prShuf(r, BANKS[t]).slice(offset, offset + perTopic).map(ex => ({ ...ex, tema: MIX2_NAMES[t] })));
+  const out = [];
+  for (let i = 0; i < perTopic; i++) MIX2_TOPICS.forEach((t, k) => out.push(picked[k][i]));
+  return out;
+}
+BANKS.repaso2 = bankMix2(0);
+BANKS.examen2 = bankMix2(3);

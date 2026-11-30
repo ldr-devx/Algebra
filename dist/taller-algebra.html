@@ -308,6 +308,27 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--lime)}
 /* misión 16: ficha que se enchufa en la otra ecuación */
 .plugchip{display:inline-block;font:700 16px var(--f-mono);padding:3px 10px;background:var(--panel2);border:3px solid var(--cyan);border-radius:4px;box-shadow:0 0 0 4px #52d9ff33}
 
+/* ---------- misión 17: graficar con tabla ---------- */
+.gr-tbl input{width:80px;padding:6px 8px;font-size:16px}
+.gr-tbl input.ok{border-color:var(--lime)} .gr-tbl input.bad{border-color:var(--pink)}
+.gr-pt{color:var(--muted);font-size:14px} .gr-pt.on{color:var(--lime)}
+.gr-click{cursor:crosshair;touch-action:manipulation}
+.pl .ghost{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:3 3}
+.pl .miss{stroke:var(--pink);stroke-width:3;stroke-linecap:round}
+.pl .grow{stroke-dasharray:1200;stroke-dashoffset:1200;animation:grow 1.1s ease-out forwards}
+@keyframes grow{to{stroke-dashoffset:0}}
+.pl .pt3{fill:var(--amber);stroke:#0a0d12;stroke-width:2}
+
+/* ---------- misión 18: pasos del pronóstico ---------- */
+.stp{margin-top:10px;border:2px solid var(--line);border-radius:6px;padding:12px;background:var(--panel2)}
+.stp h4{margin:0 0 4px;font:700 15px var(--f-body)}
+.stp.on{border-color:var(--cyan);box-shadow:0 0 0 4px #52d9ff22}
+.stp.ok{border-color:var(--lime)} .stp.ok h4{color:var(--lime)}
+.stp[aria-disabled="true"]{opacity:.45}
+.stp-done{font:600 15px var(--f-mono);color:var(--fg)}
+.pr-tbl{width:auto;min-width:200px;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.pl .grow{animation:none;stroke-dashoffset:0}}
+
 </style>
 </head>
 <body>
@@ -343,6 +364,10 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--lime)}
     <button class="tab" role="tab" data-tab="absineq">14 · Desigualdades con valor absoluto</button>
     <button class="tab" role="tab" data-tab="sistelim">15 · Sistemas: eliminación</button>
     <button class="tab" role="tab" data-tab="sistsust">16 · Sistemas: sustitución</button>
+    <button class="tab" role="tab" data-tab="graficar">17 · Graficar rectas</button>
+    <button class="tab" role="tab" data-tab="tasa">18 · Tasa de cambio</button>
+    <button class="tab" role="tab" data-tab="repaso2">🔁 Repaso 2</button>
+    <button class="tab" role="tab" data-tab="examen2">📝 Examen 2</button>
   </nav>
 
   <!-- ============ MENÚ ============ -->
@@ -886,6 +911,167 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--lime)}
     <div class="card practice" id="pr-sistsust"></div>
 
   </section>
+
+  <section class="mission" data-tab="graficar" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 17 · Graficar ecuaciones lineales (3-2)</p>
+      <h2>El puente de bloques</h2>
+      <p class="lede">Para dibujar una recta no hace falta adivinar: llenas una tabla, cada fila te da un bloque (x, y), colocas los bloques en el plano y el puente aparece solo. Si un bloque queda fuera de la línea, hay un error en la tabla.</p>
+      <p class="exam">Guía Midterm 3-2 · pág. 153 · Graficar ecuaciones lineales con una tabla de valores</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="levels" id="gr-levels" role="group" aria-label="Niveles"></div>
+        <div class="eqcard"><div class="tag" id="gr-tag"></div><div class="eqn" id="gr-eq" aria-live="polite"></div></div>
+        <h3 style="margin-top:14px">1 · Llena la tabla</h3>
+        <table class="tbl gr-tbl"><thead><tr><th>x</th><th>y</th><th>punto</th></tr></thead><tbody id="gr-tbody"></tbody></table>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" type="button" id="gr-check">Comprobar tabla</button>
+          <button class="btn" type="button" id="gr-hint">Pista</button>
+          <button class="btn ghost" type="button" id="gr-reset">Reiniciar nivel</button>
+        </div>
+        <p class="msg" id="gr-msg" aria-live="polite" style="margin-top:10px"></p>
+        <div id="gr-plotbox" hidden>
+          <h3 style="margin-top:14px">2 · Coloca los bloques</h3>
+          <p class="sub">Toca el plano en cada punto de la tabla. También puedes escribirlo:</p>
+          <form class="row" id="gr-form" autocomplete="off" style="margin-top:8px">
+            <label class="fld">x <input type="text" id="gr-px" inputmode="text"></label>
+            <label class="fld">y <input type="text" id="gr-py" inputmode="text"></label>
+            <button class="btn" type="submit" style="align-self:flex-end">Colocar</button>
+          </form>
+        </div>
+        <div class="win" id="gr-win" hidden></div>
+      </div>
+      <div class="card">
+        <h3>El plano</h3>
+        <svg class="pl gr-click" id="gr-svg" viewBox="0 0 360 360" role="img" aria-label="Plano para colocar los puntos de la tabla"></svg>
+        <p class="readout" id="gr-hover" aria-live="polite"></p>
+        <p class="sub" id="gr-left"></p>
+      </div>
+    </div>
+
+    <div class="card practice" id="pr-graficar"></div>
+
+  </section>
+
+  <section class="mission" data-tab="tasa" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 18 · Tasa de cambio y modelos lineales (3-4 y 4-2)</p>
+      <h2>El laboratorio de pronósticos</h2>
+      <p class="lede">Cada historia esconde una recta. La tasa de cambio (m) es lo que cambia cada vez que pasa una unidad, y el valor inicial (b) es lo que había al empezar. Con esos dos datos armas el modelo y = mx + b y puedes predecir el futuro.</p>
+      <p class="exam">Guía Midterm 3-4 · pág. 173 (pendiente y tasa de cambio) · 4-2 · pág. 232 (usar la forma pendiente-intercepto)</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="levels" id="tc-levels" role="group" aria-label="Historias"></div>
+        <div class="eqcard"><div class="tag" id="tc-tag"></div><p id="tc-story" style="margin-top:6px"></p><table class="tbl" id="tc-tbl" style="margin-top:8px"></table></div>
+        <div id="tc-steps"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" type="button" id="tc-hint">Pista</button>
+          <button class="btn ghost" type="button" id="tc-reset">Reiniciar historia</button>
+        </div>
+        <p class="msg" id="tc-msg" aria-live="polite" style="margin-top:10px"></p>
+        <div class="win" id="tc-win" hidden></div>
+      </div>
+      <div class="card">
+        <h3>La gráfica</h3>
+        <svg class="pl" id="tc-svg" viewBox="0 0 360 320" role="img" aria-label="Gráfica de la historia con sus datos"></svg>
+        <p class="readout" id="tc-read" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="card practice" id="pr-tasa"></div>
+
+  </section>
+
+  <section class="mission" data-tab="repaso2" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Repaso general</p>
+      <h2>Repaso 2 · Misiones 7 a 18</h2>
+      <p class="lede">Un repaso mezclado de todo lo que viene después del Examen 1: rectas, operaciones, exponentes, conjuntos, racionales, desigualdades compuestas y con valor absoluto, sistemas, gráficas y tasa de cambio. Primero repasa el mapa, con un recordatorio rápido de cada idea, y luego resuelve la práctica mezclada: en cada pregunta cambia el tema.</p>
+    </div>
+
+    <div class="card">
+      <h3>Mapa de repaso</h3>
+      <div class="recap-grid">
+        <button class="recap-tile" data-go="rectas">
+          <span class="rt-ico">🛤️</span>
+          <span class="rt-tt">7 · Paralelas y perpendiculares</span>
+          <span class="rt-sub">Paralelas: misma pendiente. Perpendiculares: pendientes recíprocas opuestas (m₁ · m₂ = −1).</span>
+        </button>
+        <button class="recap-tile" data-go="orden">
+          <span class="rt-ico">⚔️</span>
+          <span class="rt-tt">8 · Orden de operaciones</span>
+          <span class="rt-sub">Paréntesis, exponentes, multiplicación y división (de izquierda a derecha), y al final suma y resta.</span>
+        </button>
+        <button class="recap-tile" data-go="exponentes">
+          <span class="rt-ico">🦠</span>
+          <span class="rt-tt">9 · Exponentes y notación científica</span>
+          <span class="rt-sub">La base se multiplica tantas veces como dice el exponente. En a × 10ⁿ, a va de 1 a menos de 10.</span>
+        </button>
+        <button class="recap-tile" data-go="conjuntos">
+          <span class="rt-ico">🎒</span>
+          <span class="rt-tt">10 · Conjuntos</span>
+          <span class="rt-sub">Unión (∪) junta todo sin repetir. Intersección (∩) deja solo lo que está en los dos.</span>
+        </button>
+        <button class="recap-tile" data-go="racionales">
+          <span class="rt-ico">🍰</span>
+          <span class="rt-tt">11 · Racionales y proporciones</span>
+          <span class="rt-sub">Para sumar fracciones busca un denominador común. En una proporción, multiplica en cruz.</span>
+        </button>
+        <button class="recap-tile" data-go="compuestas">
+          <span class="rt-ico">🚧</span>
+          <span class="rt-tt">12 · Desigualdades compuestas</span>
+          <span class="rt-sub">"Y" es la zona entre las dos cercas (se cumplen ambas). "O" son dos zonas separadas (basta una).</span>
+        </button>
+        <button class="recap-tile" data-go="abseq">
+          <span class="rt-ico">🪞</span>
+          <span class="rt-tt">13 · Ecuaciones con valor absoluto</span>
+          <span class="rt-sub">|algo| = c abre dos puertas: algo = c o algo = −c. Si c es negativo, no hay solución.</span>
+        </button>
+        <button class="recap-tile" data-go="absineq">
+          <span class="rt-ico">📡</span>
+          <span class="rt-tt">14 · Desigualdades con valor absoluto</span>
+          <span class="rt-sub">|algo| &lt; c queda adentro (un "y"). |algo| &gt; c queda afuera (un "o").</span>
+        </button>
+        <button class="recap-tile" data-go="sistelim">
+          <span class="rt-ico">🧪</span>
+          <span class="rt-tt">15 · Sistemas por eliminación</span>
+          <span class="rt-sub">Ajusta los coeficientes para que una letra se cancele al sumar las ecuaciones.</span>
+        </button>
+        <button class="recap-tile" data-go="sistsust">
+          <span class="rt-ico">🔌</span>
+          <span class="rt-tt">16 · Sistemas por sustitución</span>
+          <span class="rt-sub">Despeja una letra y enchúfala en la otra ecuación: queda una sola incógnita.</span>
+        </button>
+        <button class="recap-tile" data-go="graficar">
+          <span class="rt-ico">🧱</span>
+          <span class="rt-tt">17 · Graficar rectas</span>
+          <span class="rt-sub">Llena una tabla, cada fila es un punto (x, y) y, si están bien, quedan alineados en una recta.</span>
+        </button>
+        <button class="recap-tile" data-go="tasa">
+          <span class="rt-ico">🔮</span>
+          <span class="rt-tt">18 · Tasa de cambio y modelos</span>
+          <span class="rt-sub">m es lo que cambia por cada unidad y b lo que había al inicio. Con y = mx + b puedes predecir.</span>
+        </button>
+      </div>
+      <p class="sub" style="margin-top:12px">Toca una tarjeta para repasar esa misión a fondo, o sigue aquí abajo con la práctica mezclada.</p>
+    </div>
+
+    <div class="card practice" id="pr-repaso2"></div>
+
+  </section>
+
+  <section class="mission" data-tab="examen2" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Evaluación</p>
+      <h2>Examen 2 · Misiones 7 a 18</h2>
+      <p class="lede">Los mismos doce temas del Repaso 2, pero sin mapa de repaso: aquí se resuelve directo, como en un examen real. Ninguna pregunta se repite con las del Repaso 2.</p>
+    </div>
+
+    <div class="card practice" id="pr-examen2"></div>
+
+  </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -974,7 +1160,11 @@ const MENU = [
   { tab: 'abseq', n: 13, t: 'Ecuaciones de valor absoluto', s: 'Las dos puertas espejo', tot: 8, get: () => psz('ae') },
   { tab: 'absineq', n: 14, t: 'Desigualdades de valor absoluto', s: 'La frontera con eco', tot: 8, get: () => psz('ad') },
   { tab: 'sistelim', n: 15, t: 'Sistemas lineales: eliminación', s: 'Cancelar el ingrediente', tot: 7, get: () => psz('se') },
-  { tab: 'sistsust', n: 16, t: 'Sistemas lineales: sustitución', s: 'La pieza que entra en la otra máquina', tot: 7, get: () => psz('ss') }
+  { tab: 'sistsust', n: 16, t: 'Sistemas lineales: sustitución', s: 'La pieza que entra en la otra máquina', tot: 7, get: () => psz('ss') },
+  { tab: 'graficar', n: 17, t: 'Graficar rectas', s: 'Tema 3-2 · tabla, puntos y recta', tot: 6, get: () => psz('gr') },
+  { tab: 'tasa', n: 18, t: 'Tasa de cambio y modelos', s: 'Temas 3-4 y 4-2 · predecir con y = mx + b', tot: 7, get: () => psz('tc') },
+  { tab: 'repaso2', n: '★', t: 'Repaso 2', s: 'Misiones 7 a 18 mezcladas', tot: 0, get: () => 0 },
+  { tab: 'examen2', n: '📝', t: 'Examen 2', s: 'Misiones 7 a 18, al estilo examen', tot: 0, get: () => 0 }
 ];
 function renderMenu() {
   const grid = $('#menu-grid'); if (!grid) return;
@@ -989,7 +1179,7 @@ function renderMenu() {
 }
 
 /* ---------- pestañas ---------- */
-const TABS = ['inicio', 'desigualdades', 'ecuaciones', 'funciones', 'varios', 'pendiente', 'estandar', 'repaso1', 'examen1', 'rectas', 'orden', 'exponentes', 'conjuntos', 'racionales', 'compuestas', 'abseq', 'absineq', 'sistelim', 'sistsust'];
+const TABS = ['inicio', 'desigualdades', 'ecuaciones', 'funciones', 'varios', 'pendiente', 'estandar', 'repaso1', 'examen1', 'rectas', 'orden', 'exponentes', 'conjuntos', 'racionales', 'compuestas', 'abseq', 'absineq', 'sistelim', 'sistsust', 'graficar', 'tasa', 'repaso2', 'examen2'];
 function showTab(id) {
   if (!TABS.includes(id)) id = 'inicio';
   if (id === 'inicio') renderMenu();
@@ -2631,6 +2821,290 @@ makeSub($('#ss-root'), 'ss', SS_LEVELS);
 </script>
 <script>
 'use strict';
+/* ======================================================
+   MISIÓN 17: GRAFICAR RECTAS CON UNA TABLA (tema 3-2)
+   "El puente de bloques": tabla -> puntos en el plano -> recta.
+   Reutiliza planeSVG, lineEq y fl (30 y 31).
+   ====================================================== */
+const grN = n => n < 0 ? MIN + Math.abs(n) : String(n);
+const GR = {
+  lv: [
+    { m: Q(2), b: Q(-1), xs: [-2, -1, 0, 1, 2], tag: 'Pendiente entera' },
+    { m: Q(-1), b: Q(3), xs: [-2, 0, 1, 3, 5], tag: 'Pendiente negativa' },
+    { m: Q(1, 2), b: Q(1), xs: [-4, -2, 0, 2, 4], tag: 'Pendiente fraccionaria: x de 2 en 2' },
+    { m: Q(0), b: Q(-3), xs: [-4, -1, 0, 2, 5], tag: 'Recta horizontal' },
+    { m: Q(-3), b: Q(4), xs: [-1, 0, 1, 2, 3], tag: 'Viene en forma estándar: primero despeja y', std: { A: 3, C: 4 } },
+    { m: Q(-2, 3), b: Q(2), xs: [-3, 0, 3, 6], tag: 'Fraccionaria negativa: x de 3 en 3' }
+  ],
+  i: 0, phase: 'table', ys: [], placed: new Set(), hover: null, miss: null, missT: 0, done: regSet('gr')
+};
+const grL = () => GR.lv[GR.i];
+const grSay = (t, c = '') => { const el = $('#gr-msg'); el.textContent = t; el.className = 'msg ' + c; };
+const grStd = l => `${l.std.A}x + y = ${l.std.C}`;
+const grSub = (l, x) => l.std ? `${l.std.A}(${grN(x)}) + y = ${l.std.C}, así que y = ${l.std.C} − ${l.std.A}(${grN(x)})` : `y = ${qs(l.m)}·(${grN(x)}) ${l.b.n < 0 ? MIN : '+'} ${qs(absQ(l.b))}`;
+
+function grDraw() {
+  const l = grL(), pts = [];
+  [...GR.placed].forEach(k => pts.push({ x: l.xs[k], y: fl(GR.ys[k]), cls: 'pt', label: `(${grN(l.xs[k])}, ${qs(GR.ys[k])})` }));
+  const lines = GR.phase === 'done' ? [{ m: fl(l.m), b: fl(l.b), cls: 'l2 grow' }] : [];
+  $('#gr-svg').innerHTML = planeSVG({
+    lines, pts,
+    extra: (sx, sy) => {
+      let g = '';
+      if (GR.hover && GR.phase === 'plot') g += `<circle class="ghost" cx="${sx(GR.hover.x)}" cy="${sy(GR.hover.y)}" r="7"/>`;
+      if (GR.miss) { const x = sx(GR.miss.x), y = sy(GR.miss.y); g += `<path class="miss" d="M${x - 6} ${y - 6}L${x + 6} ${y + 6}M${x + 6} ${y - 6}L${x - 6} ${y + 6}"/>`; }
+      return g;
+    }
+  });
+  $('#gr-hover').textContent = GR.phase === 'plot' ? (GR.hover ? `Apuntas a (${grN(GR.hover.x)}, ${grN(GR.hover.y)})` : 'Mueve el cursor o toca el plano.') : '';
+  $('#gr-left').textContent = GR.phase === 'plot' ? `Puntos colocados: ${GR.placed.size} de ${l.xs.length}` : '';
+}
+function grLevels() {
+  $('#gr-levels').innerHTML = GR.lv.map((l, i) => `<button class="lv${GR.done.has(i) ? ' done' : ''}" data-i="${i}" aria-current="${i === GR.i}" aria-label="Nivel ${i + 1}">${i + 1}</button>`).join('');
+  $$('#gr-levels .lv').forEach(b => b.addEventListener('click', () => grInit(+b.dataset.i)));
+}
+function grInit(i) {
+  GR.i = i; const l = grL();
+  GR.phase = 'table'; GR.placed = new Set(); GR.hover = null; GR.miss = null;
+  GR.ys = l.xs.map(x => l.m.mul(Q(x)).add(l.b));
+  $('#gr-tag').textContent = `Nivel ${i + 1} de ${GR.lv.length} · ${l.tag}`;
+  $('#gr-eq').innerHTML = l.std ? grStd(l) : lineEq(l.m, l.b);
+  $('#gr-tbody').innerHTML = l.xs.map((x, k) => `<tr><td>${grN(x)}</td><td><input type="text" class="gr-y" data-k="${k}" inputmode="text" autocomplete="off" aria-label="y cuando x = ${grN(x)}"></td><td class="gr-pt" data-k="${k}">?</td></tr>`).join('');
+  $$('.gr-y').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') grCheck(); }));
+  $('#gr-check').disabled = false; $('#gr-win').hidden = true; $('#gr-plotbox').hidden = true;
+  grSay(l.std ? 'Esta recta viene en forma estándar. Despeja y o sustituye cada x para llenar la tabla.' : 'Sustituye cada x en la ecuación y escribe el valor de y.');
+  grLevels(); grDraw();
+}
+function grCheck() {
+  if (GR.phase !== 'table') return;
+  const l = grL(); let bad = -1;
+  $$('.gr-y').forEach((inp, k) => {
+    const v = parseQ(inp.value), ok = !!v && v.eq(GR.ys[k]);
+    inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+    if (!ok && bad < 0) bad = k;
+  });
+  if (bad >= 0) { grSay(`Revisa la fila x = ${grN(l.xs[bad])}. Sustituye: ${grSub(l, l.xs[bad])}.`, 'bad'); return; }
+  GR.phase = 'plot';
+  $$('.gr-y').forEach(inp => { inp.disabled = true; });
+  $$('.gr-pt').forEach((td, k) => { td.textContent = `(${grN(l.xs[k])}, ${qs(GR.ys[k])})`; });
+  $('#gr-check').disabled = true; $('#gr-plotbox').hidden = false;
+  grSay('Tabla lista: cada fila es un punto (x, y). Ahora toca el plano en cada uno de esos puntos.', 'ok');
+  grDraw();
+}
+function grCoord(e) {
+  const r = $('#gr-svg').getBoundingClientRect();
+  const px = (e.clientX - r.left) * 360 / r.width, py = (e.clientY - r.top) * 360 / r.height;
+  const x = Math.round(-10 + (px - 24) / 312 * 20), y = Math.round(10 - (py - 24) / 312 * 20);
+  return x < -10 || x > 10 || y < -10 || y > 10 ? null : { x, y };
+}
+function grPlace(x, y) {
+  if (GR.phase === 'table') { grSay('Primero completa la tabla: sin valores de y no hay puntos que colocar.', 'info'); return; }
+  if (GR.phase === 'done') return;
+  const l = grL(), k = l.xs.findIndex((xx, i) => xx === x && GR.ys[i].eq(Q(y)));
+  if (k >= 0) {
+    if (GR.placed.has(k)) { grSay(`El punto (${grN(x)}, ${grN(y)}) ya está colocado.`, 'info'); return; }
+    GR.placed.add(k); $(`.gr-pt[data-k="${k}"]`).classList.add('on');
+    if (GR.placed.size === l.xs.length) { grFinish(); return; }
+    grSay(`Punto (${grN(x)}, ${grN(y)}) colocado.${GR.placed.size === 2 ? ' Con dos puntos ya se podría trazar la recta; los demás sirven para comprobar.' : ''}`, 'ok');
+    grDraw(); return;
+  }
+  GR.miss = { x, y }; clearTimeout(GR.missT); GR.missT = setTimeout(() => { GR.miss = null; grDraw(); }, 900);
+  const swapped = l.xs.some((xx, i) => xx === y && GR.ys[i].eq(Q(x)) && x !== y);
+  const col = l.xs.indexOf(x);
+  if (swapped) grSay(`Cuidado con el orden: en (x, y) primero te mueves en horizontal (x) y luego en vertical (y). Tocaste (${grN(x)}, ${grN(y)}).`, 'bad');
+  else if (col >= 0) grSay(`La x = ${grN(x)} está bien, pero en la tabla su y vale ${qs(GR.ys[col])}. ${GR.ys[col].isInt() ? 'Sube o baja hasta ahí.' : ''}`, 'bad');
+  else grSay(`(${grN(x)}, ${grN(y)}) no está en tu tabla. Busca primero una x de la tabla en el eje horizontal.`, 'bad');
+  grDraw();
+}
+function grFinish() {
+  const l = grL(), first = !GR.done.has(GR.i);
+  GR.phase = 'done'; GR.hover = null; GR.done.add(GR.i); if (first) addXP(10);
+  grLevels(); grDraw();
+  grSay('¡Puente construido!', 'ok');
+  const w = $('#gr-win'); w.hidden = false;
+  w.innerHTML = `<b class="big">Puente construido</b>
+    <p>Todos los puntos quedaron sobre una misma línea recta: así se ve la ecuación ${l.std ? grStd(l) + ' (es decir, ' + lineText(l.m, l.b) + ')' : lineText(l.m, l.b)}.</p>
+    <p>Fíjate en la tabla: ${l.m.isZero() ? 'y nunca cambia, por eso la recta es horizontal.' : `por cada 1 que avanza x, y ${l.m.n > 0 ? 'sube' : 'baja'} ${qs(absQ(l.m))}. Ese cambio constante es la pendiente, y por eso los puntos quedan alineados.`}</p>` +
+    (GR.i < GR.lv.length - 1 ? '<button class="btn primary" type="button" id="gr-next" style="margin-top:10px">Siguiente nivel</button>' : '<p style="margin-top:8px">Último nivel completado.</p>');
+  const nb = $('#gr-next'); if (nb) nb.addEventListener('click', () => grInit(GR.i + 1));
+}
+
+$('#gr-check').addEventListener('click', grCheck);
+$('#gr-reset').addEventListener('click', () => grInit(GR.i));
+$('#gr-hint').addEventListener('click', () => {
+  const l = grL();
+  if (GR.phase === 'table') {
+    const k = $$('.gr-y').findIndex((inp, i) => { const v = parseQ(inp.value); return !v || !v.eq(GR.ys[i]); });
+    if (k >= 0) grSay(`Para x = ${grN(l.xs[k])}: ${grSub(l, l.xs[k])}. Calcula y escribe el resultado.`, 'info');
+  } else if (GR.phase === 'plot') {
+    const k = l.xs.findIndex((_, i) => !GR.placed.has(i));
+    grSay(`Siguiente punto (${grN(l.xs[k])}, ${qs(GR.ys[k])}): parte del origen, muévete ${Math.abs(l.xs[k])} ${l.xs[k] < 0 ? 'a la izquierda' : 'a la derecha'} y luego ${Math.abs(fl(GR.ys[k]))} ${GR.ys[k].n < 0 ? 'hacia abajo' : 'hacia arriba'}.`, 'info');
+  }
+});
+const grSvg = $('#gr-svg');
+grSvg.addEventListener('click', e => { const c = grCoord(e); if (c) grPlace(c.x, c.y); });
+grSvg.addEventListener('mousemove', e => {
+  if (GR.phase !== 'plot') return;
+  const c = grCoord(e);
+  if ((c && GR.hover && c.x === GR.hover.x && c.y === GR.hover.y) || (!c && !GR.hover)) return;
+  GR.hover = c; grDraw();
+});
+grSvg.addEventListener('mouseleave', () => { if (GR.hover) { GR.hover = null; grDraw(); } });
+$('#gr-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const x = parseQ($('#gr-px').value), y = parseQ($('#gr-py').value);
+  if (!x || !y || !x.isInt() || !y.isInt()) { grSay('Escribe dos números enteros para x y para y.', 'bad'); return; }
+  grPlace(x.n, y.n);
+});
+grInit(0);
+
+</script>
+<script>
+'use strict';
+/* ======================================================
+   MISIÓN 18: TASA DE CAMBIO Y MODELOS LINEALES (temas 3-4 y 4-2)
+   "El laboratorio de pronósticos": historia -> tasa (m) -> valor
+   inicial (b) -> modelo y = mx + b -> pronóstico.
+   ====================================================== */
+const TC = {
+  lv: [
+    { tag: 'La suscripción del juego', story: 'Una plataforma de juegos cobra una inscripción y después una cuota fija cada mes. Este es tu total pagado:', xu: 'mes', xp: 'meses', yu: 'dólares', m: Q(3), b: Q(5), data: [[1, 8], [2, 11], [4, 17]], xMax: 14, yMax: 50, xStep: 2, yStep: 10, ask: { x: 12, q: '¿Cuánto habrás pagado en total después de 12 meses?' } },
+    { tag: 'La batería que se descarga', story: 'Mientras juegas, el celular se descarga siempre al mismo ritmo. Anotaste la batería dos veces:', xu: 'hora', xp: 'horas', yu: '%', m: Q(-6), b: Q(90), data: [[2, 78], [5, 60]], xMax: 16, yMax: 100, xStep: 2, yStep: 20, ask: { y: 0, q: '¿Después de cuántas horas llega a 0%?' } },
+    { tag: 'El brote de bambú', story: 'Un brote de bambú crece lo mismo cada día:', xu: 'día', xp: 'días', yu: 'cm', m: Q(2), b: Q(3), data: [[2, 7], [5, 13]], xMax: 12, yMax: 30, xStep: 2, yStep: 5, ask: { x: 10, q: '¿Cuánto medirá a los 10 días?' } },
+    { tag: 'El taxi', story: 'Un taxi cobra una tarifa de arranque y un precio fijo por kilómetro. Estos son tres viajes:', xu: 'km', xp: 'km', yu: 'dólares', m: Q(2), b: Q(4), data: [[2, 8], [5, 14], [8, 20]], xMax: 16, yMax: 36, xStep: 2, yStep: 6, ask: { y: 30, q: 'Tienes $30 exactos. ¿Cuántos km puedes recorrer?' } },
+    { tag: 'El tanque que se vacía', story: 'Un tanque de agua se vacía a ritmo constante:', xu: 'minuto', xp: 'minutos', yu: 'litros', m: Q(-6), b: Q(400), data: [[10, 340], [30, 220]], xMax: 70, yMax: 400, xStep: 10, yStep: 50, ask: { x: 50, q: '¿Cuántos litros quedarán a los 50 minutos?' } },
+    { tag: 'Ahorrando para un juego', story: 'Ahorras para un juego de $60. Ya tenías algo guardado y cada semana guardas lo mismo:', xu: 'semana', xp: 'semanas', yu: 'dólares', m: Q(4), b: Q(16), data: [[3, 28], [7, 44]], xMax: 12, yMax: 60, xStep: 2, yStep: 10, ask: { y: 60, q: '¿En qué semana llegas exactamente a $60?' } },
+    { tag: 'El robot explorador (tasa fraccionaria)', story: 'Un robot avanza a velocidad constante, pero no salió desde la línea de salida:', xu: 'minuto', xp: 'minutos', yu: 'metros', m: Q(5, 2), b: Q(1), data: [[2, 6], [6, 16]], xMax: 12, yMax: 32, xStep: 2, yStep: 4, ask: { x: 10, q: '¿A cuántos metros de la salida estará a los 10 minutos?' } }
+  ],
+  i: 0, step: 0, done: regSet('tc')
+};
+const tcL = () => TC.lv[TC.i];
+const tcUnit = l => `${l.yu} por ${l.xu}`;
+const tcAns = l => l.ask.x != null ? l.m.mul(Q(l.ask.x)).add(l.b) : Q(l.ask.y).sub(l.b).div(l.m);
+const tcSay = (t, c = '') => { const el = $('#tc-msg'); el.textContent = t; el.className = 'msg ' + c; };
+
+function tcSVG(l, st) {
+  const W = 360, H = 320, L = 48, R = 14, T = 14, B = 42;
+  const sx = v => L + v / l.xMax * (W - L - R), sy = v => H - B - v / l.yMax * (H - B - T);
+  let g = `<defs><clipPath id="tc-clip"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - B - T}"/></clipPath></defs>`;
+  for (let v = 0; v <= l.xMax; v += l.xStep) g += `<line class="g g5" x1="${sx(v)}" y1="${T}" x2="${sx(v)}" y2="${H - B}"/><text x="${sx(v)}" y="${H - B + 15}" text-anchor="middle">${v}</text>`;
+  for (let v = 0; v <= l.yMax; v += l.yStep) g += `<line class="g g5" x1="${L}" y1="${sy(v)}" x2="${W - R}" y2="${sy(v)}"/><text x="${L - 6}" y="${sy(v) + 4}" text-anchor="end">${v}</text>`;
+  g += `<line class="ax" x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}"/><line class="ax" x1="${L}" y1="${T}" x2="${L}" y2="${H - B}"/>`;
+  g += `<text class="lb" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">x = ${l.xp}</text><text class="lb" transform="translate(13 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">y = ${l.yu}</text>`;
+  const m = fl(l.m), b = fl(l.b);
+  if (st >= 3) g += `<line clip-path="url(#tc-clip)" class="l2 grow" x1="${sx(0)}" y1="${sy(b)}" x2="${sx(l.xMax)}" y2="${sy(m * l.xMax + b)}"/>`;
+  if (st >= 1) {
+    const [[x1, y1], [x2, y2]] = l.data;
+    g += `<polyline class="tri" points="${sx(x1)},${sy(y1)} ${sx(x2)},${sy(y1)} ${sx(x2)},${sy(y2)}"/>`;
+    g += `<text class="lb" x="${(sx(x1) + sx(x2)) / 2}" y="${sy(y1) + (y2 > y1 ? 15 : -7)}" text-anchor="middle">+${x2 - x1} ${l.xp}</text>`;
+    g += `<text class="lb" x="${sx(x2) + 6}" y="${(sy(y1) + sy(y2)) / 2 + 4}">${y2 > y1 ? '+' : MIN}${Math.abs(y2 - y1)}</text>`;
+  }
+  if (st >= 2) g += `<circle class="pt2" cx="${sx(0)}" cy="${sy(b)}" r="6"/><text class="lb" x="${sx(0) + 9}" y="${sy(b) - 8}">inicio (0, ${qs(l.b)})</text>`;
+  l.data.forEach(([x, y]) => { g += `<circle class="pt" cx="${sx(x)}" cy="${sy(y)}" r="5.5"/><text class="lb" x="${Math.min(sx(x) + 8, W - 70)}" y="${sy(y) - 8}">(${x}, ${y})</text>`; });
+  if (st >= 4) {
+    const a = tcAns(l), px = l.ask.x != null ? l.ask.x : fl(a), py = l.ask.x != null ? fl(a) : l.ask.y;
+    g += `<circle class="pt3" cx="${sx(px)}" cy="${sy(py)}" r="7"/><text class="lb" x="${Math.min(sx(px) + 9, W - 90)}" y="${sy(py) + (py > l.yMax * .8 ? 18 : -10)}">pronóstico (${qs(l.ask.x != null ? Q(l.ask.x) : a)}, ${qs(l.ask.x != null ? a : Q(l.ask.y))})</text>`;
+  }
+  return g;
+}
+
+function tcModels(l) {
+  const ok = lineText(l.m, l.b), alt = [lineText(l.b, l.m), lineText(l.m, l.b.neg()), lineText(l.m.neg(), l.b)];
+  const opts = [ok, ...alt.filter((s, i, a) => s !== ok && a.indexOf(s) === i)];
+  const k = TC.i % opts.length;
+  return [...opts.slice(k), ...opts.slice(0, k)];
+}
+
+function tcRender() {
+  const l = tcL(), st = TC.step, ans = tcAns(l);
+  $('#tc-svg').innerHTML = tcSVG(l, st);
+  const steps = [
+    { h: '1 · Tasa de cambio (m)', q: `¿Cuánto cambia y por cada 1 ${l.xu} que pasa? Responde en ${tcUnit(l)}.`, done: `m = ${qs(l.m)} ${tcUnit(l)}` },
+    { h: '2 · Valor inicial (b)', q: `¿Cuánto valía y al empezar, cuando x = 0?`, done: `b = ${qs(l.b)} ${l.yu}` },
+    { h: '3 · El modelo', q: 'Con m y b ya puedes escribir la ecuación. ¿Cuál es el modelo correcto?', done: lineText(l.m, l.b) },
+    { h: '4 · Pronóstico', q: l.ask.q + (l.ask.y != null ? ' (iguala y y despeja x)' : ' (sustituye x en el modelo)'), done: `${qs(ans)} ${l.ask.x != null ? l.yu : l.xp}` }
+  ];
+  $('#tc-steps').innerHTML = steps.map((s, k) => `<div class="stp${k < st ? ' ok' : k === st ? ' on' : ''}"${k > st ? ' aria-disabled="true"' : ''}>
+      <h4>${s.h}${k < st ? ' ✓' : ''}</h4>
+      <p class="sub">${k < st ? '<b class="stp-done">' + s.done + '</b>' : s.q}</p>
+      ${k === st && k !== 2 ? `<form class="row tc-form" style="margin-top:8px" autocomplete="off"><input type="text" id="tc-in" placeholder="ej. 4, −3 ó 5/2" aria-label="Respuesta del paso ${k + 1}"><button class="btn primary" type="submit">Comprobar</button></form>` : ''}
+      ${k === st && k === 2 ? `<div class="pr-choices" style="margin-top:8px">${tcModels(l).map(o => `<button class="btn ghost tc-opt" type="button" data-o="${o}">${o}</button>`).join('')}</div>` : ''}
+    </div>`).join('');
+  const f = $('.tc-form'); if (f) { f.addEventListener('submit', e => { e.preventDefault(); tcCheck($('#tc-in').value); }); }
+  $$('.tc-opt').forEach(b => b.addEventListener('click', () => tcCheck(b.dataset.o)));
+  $('#tc-read').textContent = st >= 1 ? `Tasa: ${qs(l.m)} ${tcUnit(l)}${st >= 2 ? ` · Inicio: ${qs(l.b)} ${l.yu}` : ''}` : 'Los puntos verdes son los datos de la historia.';
+}
+function tcLevels() {
+  $('#tc-levels').innerHTML = TC.lv.map((l, i) => `<button class="lv${TC.done.has(i) ? ' done' : ''}" data-i="${i}" aria-current="${i === TC.i}" aria-label="Nivel ${i + 1}">${i + 1}</button>`).join('');
+  $$('#tc-levels .lv').forEach(b => b.addEventListener('click', () => tcInit(+b.dataset.i)));
+}
+function tcInit(i) {
+  TC.i = i; TC.step = 0; const l = tcL();
+  $('#tc-tag').textContent = `Nivel ${i + 1} de ${TC.lv.length} · ${l.tag}`;
+  $('#tc-story').textContent = l.story;
+  $('#tc-tbl').innerHTML = `<thead><tr><th>x (${l.xp})</th><th>y (${l.yu})</th></tr></thead><tbody>${l.data.map(([x, y]) => `<tr><td>${x}</td><td>${y}</td></tr>`).join('')}</tbody>`;
+  $('#tc-win').hidden = true;
+  tcSay('Empieza por la tasa de cambio: compara dos filas de la tabla.');
+  tcLevels(); tcRender();
+}
+function tcCheck(raw) {
+  const before = TC.step, l = tcL(), [[x1, y1], [x2, y2]] = l.data;
+  if (TC.step === 2) {
+    if (raw === lineText(l.m, l.b)) { TC.step++; tcSay('Exacto: m multiplica a x (lo que cambia) y b va sola (lo que ya había al inicio).', 'ok'); tcRender(); }
+    else if (raw === lineText(l.b, l.m)) tcSay('Los cambiaste de lugar. La tasa (lo que se repite cada ' + l.xu + ') es la que multiplica a x.', 'bad');
+    else tcSay('Revisa los signos: ¿la cantidad sube o baja? ¿El valor inicial es positivo?', 'bad');
+    return;
+  }
+  const v = parseQ(raw);
+  if (!v) { tcSay('Escribe un número: entero, fracción como 5/2 o decimal.', 'bad'); return; }
+  if (TC.step === 0) {
+    if (v.eq(l.m)) { TC.step++; tcSay(`¡Bien! (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${qs(l.m)}. ${l.m.n < 0 ? 'Es negativa porque la cantidad baja.' : 'Es positiva porque la cantidad sube.'}`, 'ok'); }
+    else if (!l.m.isZero() && v.eq(ONE.div(l.m))) tcSay('Lo pusiste al revés. La tasa es (cambio en y) ÷ (cambio en x), no al contrario.', 'bad');
+    else if (v.eq(l.m.neg())) tcSay(`Casi: revisa el signo. ¿La cantidad sube o baja cuando pasa el tiempo?`, 'bad');
+    else if (v.eq(Q(y2, x2)) || v.eq(Q(y1, x1))) tcSay('Ojo: no es y ÷ x. Es lo que CAMBIA y dividido entre lo que CAMBIA x.', 'bad');
+    else if (v.eq(Q(y2 - y1))) tcSay(`Ese es el cambio total en y, pero pasaron ${x2 - x1} ${l.xp}. Divide entre ${x2 - x1}.`, 'bad');
+    else tcSay('No coincide. Usa dos filas: (y₂ − y₁) ÷ (x₂ − x₁).', 'bad');
+  } else if (TC.step === 1) {
+    if (v.eq(l.b)) { TC.step++; tcSay(`Correcto: retrocediendo ${x1} ${l.xp} desde (${x1}, ${y1}) llegas a (0, ${qs(l.b)}).`, 'ok'); }
+    else if (v.eq(Q(y1))) tcSay(`Ese es el valor en x = ${x1}, no en x = 0. Retrocede ${x1} ${x1 === 1 ? l.xu : l.xp}.`, 'bad');
+    else if (v.eq(Q(y1).add(l.m.mul(Q(x1))))) tcSay('Retrocediste en la dirección equivocada. Para ir hacia atrás haz y₁ − m·x₁.', 'bad');
+    else tcSay(`No coincide. Pista: b = y₁ − m·x₁ = ${y1} − (${qs(l.m)})(${x1}).`, 'bad');
+  } else if (TC.step === 3) {
+    const a = tcAns(l);
+    if (v.eq(a)) { TC.step++; tcWin(); }
+    else if (l.ask.x != null && v.eq(l.m.mul(Q(l.ask.x)))) tcSay(`Te faltó sumar el valor inicial b = ${qs(l.b)}.`, 'bad');
+    else tcSay(l.ask.x != null ? `Sustituye x = ${l.ask.x}: y = ${qs(l.m)}(${l.ask.x}) ${l.b.n < 0 ? MIN : '+'} ${qs(absQ(l.b))}.` : `Iguala: ${l.ask.y} = ${qs(l.m)}x ${l.b.n < 0 ? MIN : '+'} ${qs(absQ(l.b))} y despeja x.`, 'bad');
+  }
+  if (TC.step !== before) tcRender();
+}
+function tcWin() {
+  const l = tcL(), first = !TC.done.has(TC.i), a = tcAns(l);
+  TC.done.add(TC.i); if (first) addXP(12); tcLevels();
+  tcSay('¡Pronóstico correcto!', 'ok');
+  const w = $('#tc-win'); w.hidden = false;
+  w.innerHTML = `<b class="big">Pronóstico listo</b>
+    <p>Modelo: <b>${lineText(l.m, l.b)}</b></p>
+    <p><b>m = ${qs(l.m)}</b> ${tcUnit(l)}: lo que ${l.m.n > 0 ? 'aumenta' : 'disminuye'} y cada ${l.xu}. <b>b = ${qs(l.b)}</b> ${l.yu}: lo que había al empezar (x = 0).</p>
+    <p>Respuesta: ${l.ask.x != null ? `después de ${l.ask.x} ${l.xp}, y = ${qs(a)} ${l.yu}` : `y llega a ${l.ask.y} ${l.yu} cuando x = ${qs(a)} ${l.xp}`}.</p>` +
+    (TC.i < TC.lv.length - 1 ? '<button class="btn primary" type="button" id="tc-next" style="margin-top:10px">Siguiente historia</button>' : '<p style="margin-top:8px">Última historia completada.</p>');
+  const nb = $('#tc-next'); if (nb) nb.addEventListener('click', () => tcInit(TC.i + 1));
+}
+$('#tc-reset').addEventListener('click', () => tcInit(TC.i));
+$('#tc-hint').addEventListener('click', () => {
+  const l = tcL(), [[x1, y1], [x2, y2]] = l.data;
+  const h = [
+    `Toma (${x1}, ${y1}) y (${x2}, ${y2}). En y cambió ${y2 - y1} y en x pasaron ${x2 - x1} ${l.xp}. Divide: (${y2} − ${y1}) ÷ (${x2} − ${x1}).`,
+    `Desde x = ${x1} retrocede ${x1} ${x1 === 1 ? l.xu : l.xp}. Cada ${l.xu} hacia atrás deshace la tasa: b = ${y1} − (${qs(l.m)})(${x1}).`,
+    'En y = mx + b, m (la tasa) multiplica a x y b (el inicio) va sola.',
+    l.ask.x != null ? `Reemplaza x por ${l.ask.x} en ${lineText(l.m, l.b)}.` : `Escribe ${l.ask.y} = ${lineText(l.m, l.b).slice(4)} y despeja x: primero resta b, luego divide entre m.`
+  ];
+  if (TC.step < 4) tcSay(h[TC.step], 'info');
+});
+tcInit(0);
+
+</script>
+<script>
+'use strict';
 /* ---------- orden de operaciones ---------- */
 const OR_EXPR = ['15 - 6 + 9', '25 - 4 * (30 / 6)', '3^2 + 4 * 3 - 5', '7 + (15 - 2^3) - 20 / 4', '4^3 / 8 + 5 * 4 - 6', '2^4 * 3 - 24 / 6', '5^2 - (-2)^3', '20 - 4 * [8 / (10 - 2^3)]'];
 const OR_TAGS = ['Izquierda a derecha · Examen 6.º', 'Paréntesis primero · Examen 6.º', 'Potencias · Examen 6.º', 'Paréntesis con potencia · Examen 6.º', 'Todo junto · Examen 7.º', 'Todo junto · Examen 9.º', 'Potencias con negativos · Examen 10.º', 'Paréntesis anidados · Examen 10.º'];
@@ -3551,6 +4025,102 @@ function bankSistSust(r) {
   return prBuild(r, [[16, sysSolveEx], [8, subReady], [6, subPlug], [6, subSolveFull]]);
 }
 
+/* ---------- sí / no con orden fijo ---------- */
+function exYN(q, yes, expl) {
+  const choices = ['Sí', 'No'], correct = yes ? 0 : 1;
+  return { q, choices, correct, canon: choices[correct], expl, check: v => (+v[0] === correct ? pOk() : pNo('Esa no es. Sustituye y compara los dos lados.')) };
+}
+const pTbl = (hx, hy, rows) => `<table class="tbl pr-tbl"><thead><tr><th>${hx}</th><th>${hy}</th></tr></thead><tbody>${rows.map(([x, y]) => `<tr><td>${pNg(x)}</td><td>${pNg(y)}</td></tr>`).join('')}</tbody></table>`;
+
+/* ======================================================
+   17 · GRAFICAR RECTAS CON UNA TABLA (3-2)
+   ====================================================== */
+function bankGraficar(r) {
+  const sgn = r => (r() < .5 ? -1 : 1);
+  const pickLine = r => {
+    if (r() < .3) { const d = prPick(r, [2, 3]); return { m: Q(prInt(r, 1, 3) * sgn(r), d), d }; }
+    return { m: Q(prInt(r, 1, 4) * sgn(r)), d: 1 };
+  };
+  const tableY = (r, i) => {
+    const { m, d } = pickLine(r), b = Q(prInt(r, -6, 6)), x = d * prInt(r, -3, 3), y = m.mul(Q(x)).add(b);
+    return exNum(`Completa la tabla de la recta <b>${lineText(m, b)}</b>: si x = ${pNg(x)}, ¿cuánto vale y?`, y, `Sustituye x = ${pNg(x)}: y = ${qs(m)}·(${pNg(x)}) ${b.n < 0 ? '−' : '+'} ${qs(absQ(b))} = ${qs(y)}.`);
+  };
+  const onLine = (r, i) => {
+    const m = prInt(r, 1, 4) * sgn(r), b = prInt(r, -6, 6), x = prInt(r, -4, 4), yes = i % 2 === 0;
+    const y = m * x + b + (yes ? 0 : prPick(r, [-2, -1, 1, 2]));
+    return exYN(`¿El punto <b>(${pNg(x)}, ${pNg(y)})</b> está sobre la recta <b>${lineText(Q(m), Q(b))}</b>?`, yes, `Sustituye x = ${pNg(x)}: y = ${pNg(m)}·(${pNg(x)}) ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${pNg(m * x + b)}. ${yes ? 'Coincide con' : 'No coincide con'} y = ${pNg(y)}.`);
+  };
+  const pickTable = (r, i) => {
+    let m, b; do { m = prInt(r, 2, 4) * sgn(r); b = prInt(r, -5, 5); } while (b === 0 || Math.abs(b) === Math.abs(m));
+    const xs = [-1, 0, 1, 2], row = (mm, bb) => xs.map(x => `(${pNg(x)}, ${pNg(mm * x + bb)})`).join('  ');
+    return exChoice(r, `¿Qué lista de puntos sale de la tabla de <b>${lineText(Q(m), Q(b))}</b>?`, [row(m, b), row(b, m), row(-m, b), row(m, -b)], `Con x = 0 sale y = ${pNg(b)} (el intercepto) y por cada 1 que sube x, y cambia ${pNg(m)}.`);
+  };
+  const fromStd = (r, i) => {
+    const B = prPick(r, [1, 1, 2, 3, -1]), m = prInt(r, 1, 4) * sgn(r), b = prInt(r, -6, 6), A = -m * B, C = b * B;
+    return exTwo(`Para graficar <b>${pStd(A, B, C)}</b> con una tabla, primero despeja y. Queda y = mx + b. ¿Cuánto valen m y b?`, ['m', 'b'], [Q(m), Q(b)], `${A === 0 ? '' : `Pasa ${pLin(A, 0, 'x')} al otro lado`}${B !== 1 ? ` y divide todo entre ${pNg(B)}` : ''}: y = ${pLin(m, b, 'x')}.`);
+  };
+  const eqFromPts = (r, i) => {
+    let m, b; do { m = prInt(r, 1, 4) * sgn(r); b = prInt(r, -5, 5); } while (b === 0 || Math.abs(b) === Math.abs(m));
+    return exChoice(r, `Una tabla dice: (0, ${pNg(b)}), (1, ${pNg(m + b)}), (2, ${pNg(2 * m + b)}). ¿Qué recta graficaste?`, [lineText(Q(m), Q(b)), lineText(Q(b), Q(m)), lineText(Q(-m), Q(b)), lineText(Q(m), Q(m + b))], `En x = 0, y = ${pNg(b)}: ese es b. Cada vez que x sube 1, y cambia ${pNg(m)}: esa es m.`);
+  };
+  const missingX = (r, i) => {
+    const m = prInt(r, 2, 5) * sgn(r), b = prInt(r, -8, 8), x = prInt(r, -5, 6), y = m * x + b;
+    return exNum(`En la tabla de <b>${lineText(Q(m), Q(b))}</b> falta la x de la fila con y = ${pNg(y)}. ¿Cuánto vale x?`, Q(x), `${pNg(y)} = ${pLin(m, b, 'x')} → ${pNg(y - b)} = ${pNg(m)}x → x = ${pNg(x)}.`);
+  };
+  return prBuild(r, [[8, tableY], [8, onLine], [6, pickTable], [6, fromStd], [4, eqFromPts], [4, missingX]]);
+}
+
+/* ======================================================
+   18 · TASA DE CAMBIO Y MODELOS (3-4 y 4-2)
+   ====================================================== */
+const TC_CTX = [
+  { up: true, xu: 'hora', xp: 'horas', yu: 'km', at: (x, y) => `a las ${x} horas un tren está a ${y} km de la estación`, st: (b, a) => `Un tren sale a ${b} km de la estación y se aleja ${a} km cada hora`, mr: [40, 90], br: [0, 60] },
+  { up: true, xu: 'semana', xp: 'semanas', yu: 'dólares', at: (x, y) => `en la semana ${x} tu alcancía tiene $${y}`, st: (b, a) => `Tu alcancía empieza con $${b} y cada semana le metes $${a}`, mr: [2, 15], br: [5, 40] },
+  { up: false, xu: 'minuto', xp: 'minutos', yu: 'litros', at: (x, y) => `a los ${x} minutos un tanque tiene ${y} litros`, st: (b, a) => `Un tanque tiene ${b} litros y se vacía ${a} litros por minuto`, mr: [4, 20], br: [0, 40] },
+  { up: true, xu: 'día', xp: 'días', yu: 'cm', at: (x, y) => `a los ${x} días una planta mide ${y} cm`, st: (b, a) => `Una planta mide ${b} cm y crece ${a} cm por día`, mr: [1, 6], br: [2, 20] },
+  { up: false, xu: 'hora', xp: 'horas', yu: '%', at: (x, y) => `a las ${x} horas la batería del celular marca ${y}%`, st: (b, a) => `La batería del celular está al ${b}% y baja ${a}% cada hora`, mr: [2, 6], br: [0, 30], cap: 100 },
+  { up: true, xu: 'nivel', xp: 'niveles', yu: 'monedas', at: (x, y) => `al terminar el nivel ${x} tienes ${y} monedas`, st: (b, a) => `Empiezas el juego con ${b} monedas y ganas ${a} por nivel`, mr: [5, 30], br: [0, 50] }
+];
+const cap1 = s => s[0].toUpperCase() + s.slice(1);
+function tcCtx(r) {
+  const c = prPick(r, TC_CTX), a = prInt(r, c.mr[0], c.mr[1]);
+  let b = prInt(r, c.br[0], c.br[1]);
+  if (!c.up) b = c.cap ? Math.min(c.cap, a * 10 + b) : a * 12 + b;
+  return { c, a, m: c.up ? a : -a, b };
+}
+function bankTasa(r) {
+  const rate2 = (r, i) => {
+    const { c, m, b } = tcCtx(r), x1 = prInt(r, 2, 4), x2 = x1 + prInt(r, 2, 5), y1 = m * x1 + b, y2 = m * x2 + b;
+    return exNum(`${cap1(c.at(x1, y1))}, y ${c.at(x2, y2)}. ¿Cuál es la tasa de cambio, en ${c.yu} por ${c.xu}?`, Q(m), `Tasa = (${pNg(y2)} − ${pNg(y1)}) ÷ (${x2} − ${x1}) = ${pNg(y2 - y1)} ÷ ${x2 - x1} = ${pNg(m)} ${c.yu} por ${c.xu}.${m < 0 ? ' Es negativa porque la cantidad baja.' : ''}`);
+  };
+  const rateTbl = (r, i) => {
+    const { c, m, b } = tcCtx(r), xs = [0, prInt(r, 1, 2), prInt(r, 3, 4), prInt(r, 5, 7)], rows = xs.map(x => [x, m * x + b]);
+    const [x1, y1] = rows[1], [x2, y2] = rows[3];
+    return exNum(`La tabla muestra ${c.yu} según ${c.xp}:${pTbl(c.xp, c.yu, rows)}¿Cuál es la tasa de cambio, en ${c.yu} por ${c.xu}?`, Q(m), `Elige dos filas, por ejemplo (${x1}, ${pNg(y1)}) y (${x2}, ${pNg(y2)}): (${pNg(y2)} − ${pNg(y1)}) ÷ (${x2} − ${x1}) = ${pNg(m)}. Ojo: los saltos de x no son de 1 en 1.`);
+  };
+  const isLinear = (r, i) => {
+    const m = prInt(r, 2, 9) * (r() < .5 ? -1 : 1), b = prInt(r, 10, 60), xs = [0, 1, 2, 3, 4], yes = i % 2 === 0;
+    const ys = xs.map(x => m * x + b); if (!yes) ys[prInt(r, 2, 3)] += prPick(r, [-3, -2, 2, 3]);
+    const diffs = ys.slice(1).map((y, k) => y - ys[k]);
+    return exYN(`¿Esta tabla muestra una relación lineal (con tasa de cambio constante)?${pTbl('x', 'y', xs.map((x, k) => [x, ys[k]]))}`, yes, `Los cambios de y en cada paso son ${diffs.map(pNg).join(', ')}. ${yes ? 'Siempre iguales: es lineal.' : 'No son todos iguales: no es lineal.'}`);
+  };
+  const model = (r, i) => {
+    const { c, a, m, b } = tcCtx(r);
+    if (i % 2 === 0) return exTwo(`${c.st(b, a)}. Escribe el modelo y = mx + b, con x = ${c.xp} e y = ${c.yu}. ¿Cuánto valen m y b?`, ['m', 'b'], [Q(m), Q(b)], `m es lo que cambia cada ${c.xu}: ${pNg(m)}${m < 0 ? ' (negativa porque baja)' : ''}. b es lo que hay al inicio: ${b}. Modelo: y = ${pLin(m, b, 'x')}.`);
+    const x1 = prInt(r, 2, 4), x2 = x1 + prInt(r, 1, 4), y1 = m * x1 + b, y2 = m * x2 + b;
+    return exTwo(`${cap1(c.at(x1, y1))}, y ${c.at(x2, y2)}. Escribe el modelo y = mx + b. ¿Cuánto valen m y b?`, ['m', 'b'], [Q(m), Q(b)], `m = (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${pNg(m)}. b = ${y1} − (${pNg(m)})(${x1}) = ${b}. Modelo: y = ${pLin(m, b, 'x')}.`);
+  };
+  const predict = (r, i) => {
+    const { c, a, m, b } = tcCtx(r); let x = prInt(r, 4, 12); if (m * x + b < 0) x = Math.floor(b / a);
+    return exNum(`${c.st(b, a)}. Según el modelo y = ${pLin(m, b, 'x')}, ¿cuánto valdrá y (en ${c.yu}) después de ${x} ${c.xp}?`, Q(m * x + b), `Sustituye x = ${x}: y = ${pNg(m)}(${x}) + ${b} = ${pNg(m * x + b)} ${c.yu}.`);
+  };
+  const inverse = (r, i) => {
+    const { c, a, m, b } = tcCtx(r), x = c.up ? prInt(r, 3, 12) : prInt(r, 2, Math.max(2, Math.floor(b / a))), y = m * x + b;
+    return exNum(`${c.st(b, a)}. ¿Después de cuántos ${c.xp} y valdrá exactamente ${y} ${c.yu}?`, Q(x), `Modelo: y = ${pLin(m, b, 'x')}. Iguala: ${y} = ${pLin(m, b, 'x')} → ${pNg(y - b)} = ${pNg(m)}x → x = ${x}.`);
+  };
+  return prBuild(r, [[8, rate2], [6, rateTbl], [4, isLinear], [8, model], [6, predict], [4, inverse]]);
+}
+
 /* ---------- registro ---------- */
 const BANKS = {
   desigualdades: bankDesigualdades(prRng(1101)), ecuaciones: bankEcuaciones(prRng(1202)), funciones: bankFunciones(prRng(1303)),
@@ -3558,7 +4128,8 @@ const BANKS = {
   rectas: bankRectas(prRng(1707)), orden: bankOrden(prRng(1808)), exponentes: bankExponentes(prRng(1909)),
   conjuntos: bankConjuntos(prRng(2010)), racionales: bankRacionales(prRng(2111)),
   compuestas: bankCompuestas(prRng(2212)), abseq: bankAbsEcuaciones(prRng(2313)), absineq: bankAbsDesigualdades(prRng(2414)),
-  sistelim: bankSistElim(prRng(2515)), sistsust: bankSistSust(prRng(2616))
+  sistelim: bankSistElim(prRng(2515)), sistsust: bankSistSust(prRng(2616)),
+  graficar: bankGraficar(prRng(2717)), tasa: bankTasa(prRng(2818))
 };
 
 /* ======================================================
@@ -3593,6 +4164,28 @@ function bankExamen1() {
   return out;
 }
 BANKS.examen1 = bankExamen1();
+
+/* ======================================================
+   REPASO 2 y EXAMEN 2 · mezcla de las misiones 7 a 18
+   Cada banco se mezcla UNA sola vez con la misma semilla:
+   el repaso toma los ejercicios 1-3 y el examen los 4-6,
+   así el examen nunca repite preguntas del repaso.
+   ====================================================== */
+const MIX2_TOPICS = ['rectas', 'orden', 'exponentes', 'conjuntos', 'racionales', 'compuestas', 'abseq', 'absineq', 'sistelim', 'sistsust', 'graficar', 'tasa'];
+const MIX2_NAMES = {
+  rectas: '7 · Paralelas y perpendiculares', orden: '8 · Orden de operaciones', exponentes: '9 · Exponentes', conjuntos: '10 · Conjuntos',
+  racionales: '11 · Racionales', compuestas: '12 · Compuestas', abseq: '13 · Ecuaciones |x|', absineq: '14 · Desigualdades |x|',
+  sistelim: '15 · Sistemas: eliminación', sistsust: '16 · Sistemas: sustitución', graficar: '17 · Graficar rectas', tasa: '18 · Tasa de cambio'
+};
+function bankMix2(offset, perTopic = 3) {
+  const r = prRng(3214);
+  const picked = MIX2_TOPICS.map(t => prShuf(r, BANKS[t]).slice(offset, offset + perTopic).map(ex => ({ ...ex, tema: MIX2_NAMES[t] })));
+  const out = [];
+  for (let i = 0; i < perTopic; i++) MIX2_TOPICS.forEach((t, k) => out.push(picked[k][i]));
+  return out;
+}
+BANKS.repaso2 = bankMix2(0);
+BANKS.examen2 = bankMix2(3);
 
 </script>
 <script>

@@ -43,6 +43,10 @@
     <button class="tab" role="tab" data-tab="absineq">14 · Desigualdades con valor absoluto</button>
     <button class="tab" role="tab" data-tab="sistelim">15 · Sistemas: eliminación</button>
     <button class="tab" role="tab" data-tab="sistsust">16 · Sistemas: sustitución</button>
+    <button class="tab" role="tab" data-tab="graficar">17 · Graficar rectas</button>
+    <button class="tab" role="tab" data-tab="tasa">18 · Tasa de cambio</button>
+    <button class="tab" role="tab" data-tab="repaso2">🔁 Repaso 2</button>
+    <button class="tab" role="tab" data-tab="examen2">📝 Examen 2</button>
   </nav>
 
   <!-- ============ MENÚ ============ -->
@@ -586,6 +590,167 @@
     <div class="card practice" id="pr-sistsust"></div>
 
   </section>
+
+  <section class="mission" data-tab="graficar" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 17 · Graficar ecuaciones lineales (3-2)</p>
+      <h2>El puente de bloques</h2>
+      <p class="lede">Para dibujar una recta no hace falta adivinar: llenas una tabla, cada fila te da un bloque (x, y), colocas los bloques en el plano y el puente aparece solo. Si un bloque queda fuera de la línea, hay un error en la tabla.</p>
+      <p class="exam">Guía Midterm 3-2 · pág. 153 · Graficar ecuaciones lineales con una tabla de valores</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="levels" id="gr-levels" role="group" aria-label="Niveles"></div>
+        <div class="eqcard"><div class="tag" id="gr-tag"></div><div class="eqn" id="gr-eq" aria-live="polite"></div></div>
+        <h3 style="margin-top:14px">1 · Llena la tabla</h3>
+        <table class="tbl gr-tbl"><thead><tr><th>x</th><th>y</th><th>punto</th></tr></thead><tbody id="gr-tbody"></tbody></table>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" type="button" id="gr-check">Comprobar tabla</button>
+          <button class="btn" type="button" id="gr-hint">Pista</button>
+          <button class="btn ghost" type="button" id="gr-reset">Reiniciar nivel</button>
+        </div>
+        <p class="msg" id="gr-msg" aria-live="polite" style="margin-top:10px"></p>
+        <div id="gr-plotbox" hidden>
+          <h3 style="margin-top:14px">2 · Coloca los bloques</h3>
+          <p class="sub">Toca el plano en cada punto de la tabla. También puedes escribirlo:</p>
+          <form class="row" id="gr-form" autocomplete="off" style="margin-top:8px">
+            <label class="fld">x <input type="text" id="gr-px" inputmode="text"></label>
+            <label class="fld">y <input type="text" id="gr-py" inputmode="text"></label>
+            <button class="btn" type="submit" style="align-self:flex-end">Colocar</button>
+          </form>
+        </div>
+        <div class="win" id="gr-win" hidden></div>
+      </div>
+      <div class="card">
+        <h3>El plano</h3>
+        <svg class="pl gr-click" id="gr-svg" viewBox="0 0 360 360" role="img" aria-label="Plano para colocar los puntos de la tabla"></svg>
+        <p class="readout" id="gr-hover" aria-live="polite"></p>
+        <p class="sub" id="gr-left"></p>
+      </div>
+    </div>
+
+    <div class="card practice" id="pr-graficar"></div>
+
+  </section>
+
+  <section class="mission" data-tab="tasa" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 18 · Tasa de cambio y modelos lineales (3-4 y 4-2)</p>
+      <h2>El laboratorio de pronósticos</h2>
+      <p class="lede">Cada historia esconde una recta. La tasa de cambio (m) es lo que cambia cada vez que pasa una unidad, y el valor inicial (b) es lo que había al empezar. Con esos dos datos armas el modelo y = mx + b y puedes predecir el futuro.</p>
+      <p class="exam">Guía Midterm 3-4 · pág. 173 (pendiente y tasa de cambio) · 4-2 · pág. 232 (usar la forma pendiente-intercepto)</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="levels" id="tc-levels" role="group" aria-label="Historias"></div>
+        <div class="eqcard"><div class="tag" id="tc-tag"></div><p id="tc-story" style="margin-top:6px"></p><table class="tbl" id="tc-tbl" style="margin-top:8px"></table></div>
+        <div id="tc-steps"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" type="button" id="tc-hint">Pista</button>
+          <button class="btn ghost" type="button" id="tc-reset">Reiniciar historia</button>
+        </div>
+        <p class="msg" id="tc-msg" aria-live="polite" style="margin-top:10px"></p>
+        <div class="win" id="tc-win" hidden></div>
+      </div>
+      <div class="card">
+        <h3>La gráfica</h3>
+        <svg class="pl" id="tc-svg" viewBox="0 0 360 320" role="img" aria-label="Gráfica de la historia con sus datos"></svg>
+        <p class="readout" id="tc-read" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="card practice" id="pr-tasa"></div>
+
+  </section>
+
+  <section class="mission" data-tab="repaso2" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Repaso general</p>
+      <h2>Repaso 2 · Misiones 7 a 18</h2>
+      <p class="lede">Un repaso mezclado de todo lo que viene después del Examen 1: rectas, operaciones, exponentes, conjuntos, racionales, desigualdades compuestas y con valor absoluto, sistemas, gráficas y tasa de cambio. Primero repasa el mapa, con un recordatorio rápido de cada idea, y luego resuelve la práctica mezclada: en cada pregunta cambia el tema.</p>
+    </div>
+
+    <div class="card">
+      <h3>Mapa de repaso</h3>
+      <div class="recap-grid">
+        <button class="recap-tile" data-go="rectas">
+          <span class="rt-ico">🛤️</span>
+          <span class="rt-tt">7 · Paralelas y perpendiculares</span>
+          <span class="rt-sub">Paralelas: misma pendiente. Perpendiculares: pendientes recíprocas opuestas (m₁ · m₂ = −1).</span>
+        </button>
+        <button class="recap-tile" data-go="orden">
+          <span class="rt-ico">⚔️</span>
+          <span class="rt-tt">8 · Orden de operaciones</span>
+          <span class="rt-sub">Paréntesis, exponentes, multiplicación y división (de izquierda a derecha), y al final suma y resta.</span>
+        </button>
+        <button class="recap-tile" data-go="exponentes">
+          <span class="rt-ico">🦠</span>
+          <span class="rt-tt">9 · Exponentes y notación científica</span>
+          <span class="rt-sub">La base se multiplica tantas veces como dice el exponente. En a × 10ⁿ, a va de 1 a menos de 10.</span>
+        </button>
+        <button class="recap-tile" data-go="conjuntos">
+          <span class="rt-ico">🎒</span>
+          <span class="rt-tt">10 · Conjuntos</span>
+          <span class="rt-sub">Unión (∪) junta todo sin repetir. Intersección (∩) deja solo lo que está en los dos.</span>
+        </button>
+        <button class="recap-tile" data-go="racionales">
+          <span class="rt-ico">🍰</span>
+          <span class="rt-tt">11 · Racionales y proporciones</span>
+          <span class="rt-sub">Para sumar fracciones busca un denominador común. En una proporción, multiplica en cruz.</span>
+        </button>
+        <button class="recap-tile" data-go="compuestas">
+          <span class="rt-ico">🚧</span>
+          <span class="rt-tt">12 · Desigualdades compuestas</span>
+          <span class="rt-sub">"Y" es la zona entre las dos cercas (se cumplen ambas). "O" son dos zonas separadas (basta una).</span>
+        </button>
+        <button class="recap-tile" data-go="abseq">
+          <span class="rt-ico">🪞</span>
+          <span class="rt-tt">13 · Ecuaciones con valor absoluto</span>
+          <span class="rt-sub">|algo| = c abre dos puertas: algo = c o algo = −c. Si c es negativo, no hay solución.</span>
+        </button>
+        <button class="recap-tile" data-go="absineq">
+          <span class="rt-ico">📡</span>
+          <span class="rt-tt">14 · Desigualdades con valor absoluto</span>
+          <span class="rt-sub">|algo| &lt; c queda adentro (un "y"). |algo| &gt; c queda afuera (un "o").</span>
+        </button>
+        <button class="recap-tile" data-go="sistelim">
+          <span class="rt-ico">🧪</span>
+          <span class="rt-tt">15 · Sistemas por eliminación</span>
+          <span class="rt-sub">Ajusta los coeficientes para que una letra se cancele al sumar las ecuaciones.</span>
+        </button>
+        <button class="recap-tile" data-go="sistsust">
+          <span class="rt-ico">🔌</span>
+          <span class="rt-tt">16 · Sistemas por sustitución</span>
+          <span class="rt-sub">Despeja una letra y enchúfala en la otra ecuación: queda una sola incógnita.</span>
+        </button>
+        <button class="recap-tile" data-go="graficar">
+          <span class="rt-ico">🧱</span>
+          <span class="rt-tt">17 · Graficar rectas</span>
+          <span class="rt-sub">Llena una tabla, cada fila es un punto (x, y) y, si están bien, quedan alineados en una recta.</span>
+        </button>
+        <button class="recap-tile" data-go="tasa">
+          <span class="rt-ico">🔮</span>
+          <span class="rt-tt">18 · Tasa de cambio y modelos</span>
+          <span class="rt-sub">m es lo que cambia por cada unidad y b lo que había al inicio. Con y = mx + b puedes predecir.</span>
+        </button>
+      </div>
+      <p class="sub" style="margin-top:12px">Toca una tarjeta para repasar esa misión a fondo, o sigue aquí abajo con la práctica mezclada.</p>
+    </div>
+
+    <div class="card practice" id="pr-repaso2"></div>
+
+  </section>
+
+  <section class="mission" data-tab="examen2" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Evaluación</p>
+      <h2>Examen 2 · Misiones 7 a 18</h2>
+      <p class="lede">Los mismos doce temas del Repaso 2, pero sin mapa de repaso: aquí se resuelve directo, como en un examen real. Ninguna pregunta se repite con las del Repaso 2.</p>
+    </div>
+
+    <div class="card practice" id="pr-examen2"></div>
+
+  </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -604,6 +769,8 @@
 <script src="js/34-varios.js"></script>
 <script src="js/35-sistemas-eliminacion.js"></script>
 <script src="js/36-sistemas-sustitucion.js"></script>
+<script src="js/37-graficar.js"></script>
+<script src="js/38-tasa.js"></script>
 <script src="js/40-orden.js"></script>
 <script src="js/41-exponentes.js"></script>
 <script src="js/42-conjuntos.js"></script>

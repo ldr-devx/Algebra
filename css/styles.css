@@ -296,3 +296,24 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--lime)}
 
 /* misión 16: ficha que se enchufa en la otra ecuación */
 .plugchip{display:inline-block;font:700 16px var(--f-mono);padding:3px 10px;background:var(--panel2);border:3px solid var(--cyan);border-radius:4px;box-shadow:0 0 0 4px #52d9ff33}
+
+/* ---------- misión 17: graficar con tabla ---------- */
+.gr-tbl input{width:80px;padding:6px 8px;font-size:16px}
+.gr-tbl input.ok{border-color:var(--lime)} .gr-tbl input.bad{border-color:var(--pink)}
+.gr-pt{color:var(--muted);font-size:14px} .gr-pt.on{color:var(--lime)}
+.gr-click{cursor:crosshair;touch-action:manipulation}
+.pl .ghost{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:3 3}
+.pl .miss{stroke:var(--pink);stroke-width:3;stroke-linecap:round}
+.pl .grow{stroke-dasharray:1200;stroke-dashoffset:1200;animation:grow 1.1s ease-out forwards}
+@keyframes grow{to{stroke-dashoffset:0}}
+.pl .pt3{fill:var(--amber);stroke:#0a0d12;stroke-width:2}
+
+/* ---------- misión 18: pasos del pronóstico ---------- */
+.stp{margin-top:10px;border:2px solid var(--line);border-radius:6px;padding:12px;background:var(--panel2)}
+.stp h4{margin:0 0 4px;font:700 15px var(--f-body)}
+.stp.on{border-color:var(--cyan);box-shadow:0 0 0 4px #52d9ff22}
+.stp.ok{border-color:var(--lime)} .stp.ok h4{color:var(--lime)}
+.stp[aria-disabled="true"]{opacity:.45}
+.stp-done{font:600 15px var(--f-mono);color:var(--fg)}
+.pr-tbl{width:auto;min-width:200px;margin:10px 0}
+@media (prefers-reduced-motion:reduce){.pl .grow{animation:none;stroke-dashoffset:0}}
