@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taller de Álgebra · SalvaCursos</title>
+<link rel="icon" type="image/svg+xml" href="assets/salvavidas.svg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <p style="margin-bottom:6px;font:600 13px var(--f-mono);display:flex;gap:18px;flex-wrap:wrap"><a href="index.html" style="color:var(--cyan);display:inline-flex;align-items:center;gap:6px"><img src="assets/salvavidas.svg" alt="" width="20" height="20">← SalvaCursos</a><a href="calculo.html" style="color:var(--cyan)">Taller de Cálculo integral →</a></p>
+      <h1>Taller de Álgebra</h1>
+      <p>Misiones interactivas para entender álgebra jugando. Se prueba, se falla y se entiende. Los ejercicios salen de los exámenes cortos y de los temas del libro.</p>
+    </div>
+    <div class="xp" aria-live="polite">
+      <div class="lbl"><span id="lvl">Nivel 1</span><span id="xpn">0 XP</span></div>
+      <div class="bar"><i id="xpbar"></i></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Misiones">
+    <button class="tab" role="tab" data-tab="inicio">Menú</button>
+    <button class="tab" role="tab" data-tab="desigualdades">1 · Desigualdades</button>
+    <button class="tab" role="tab" data-tab="ecuaciones">2 · Ecuaciones</button>
+    <button class="tab" role="tab" data-tab="funciones">3 · Funciones</button>
+    <button class="tab" role="tab" data-tab="varios">4 · Varios pasos</button>
+    <button class="tab" role="tab" data-tab="pendiente">5 · Pendiente</button>
+    <button class="tab" role="tab" data-tab="estandar">6 · Forma estándar</button>
+    <button class="tab" role="tab" data-tab="repaso1">🔁 Repaso 1</button>
+    <button class="tab" role="tab" data-tab="examen1">📝 Examen 1</button>
+    <button class="tab" role="tab" data-tab="rectas">7 · Paralelas y perpendiculares</button>
+    <button class="tab" role="tab" data-tab="orden">8 · Orden de operaciones</button>
+    <button class="tab" role="tab" data-tab="exponentes">9 · Exponentes</button>
+    <button class="tab" role="tab" data-tab="conjuntos">10 · Conjuntos</button>
+    <button class="tab" role="tab" data-tab="racionales">11 · Racionales</button>
+    <button class="tab" role="tab" data-tab="compuestas">12 · Compuestas</button>
+    <button class="tab" role="tab" data-tab="abseq">13 · Ecuaciones con valor absoluto</button>
+    <button class="tab" role="tab" data-tab="absineq">14 · Desigualdades con valor absoluto</button>
+    <button class="tab" role="tab" data-tab="sistelim">15 · Sistemas: eliminación</button>
+    <button class="tab" role="tab" data-tab="sistsust">16 · Sistemas: sustitución</button>
+    <button class="tab" role="tab" data-tab="graficar">17 · Graficar rectas</button>
+    <button class="tab" role="tab" data-tab="tasa">18 · Tasa de cambio</button>
+    <button class="tab" role="tab" data-tab="repaso2">🔁 Repaso 2</button>
+    <button class="tab" role="tab" data-tab="examen2">📝 Examen 2</button>
+  </nav>
+
+  <!-- ============ MENÚ ============ -->
+  <section class="mission" data-tab="inicio">
+    <div class="mhead">
+      <p class="eyebrow">Menú principal</p>
+      <h2>Elige tu misión</h2>
+      <p class="lede">Cada misión convierte un tema en un juego. Gana XP resolviendo niveles y sigue tu avance desde aquí. El avance se guarda en este navegador.</p>
+    </div>
+    <div class="card">
+      <div class="xp" style="width:100%"><div class="lbl"><span>Avance total</span><span id="menu-pct">0%</span></div><div class="bar"><i id="menu-bar"></i></div></div>
+    </div>
+    <div class="menu" id="menu-grid"></div>
+    <div class="card">
+      <h3>Empezar de cero</h3>
+      <p class="sub">Borra el XP y el avance de todas las misiones para repetirlo todo desde el principio.</p>
+      <div class="row" style="margin-top:12px"><button class="btn" id="reset-ask">Reiniciar todos los avances</button></div>
+      <div class="ask" id="reset-box" hidden>
+        <b>¿Seguro? Se borran el XP y todos los niveles completados.</b>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="reset-yes">Sí, empezar de cero</button><button class="btn" id="reset-no">Cancelar</button></div>
+        <p class="msg" id="reset-msg" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MISIÓN 1 ============ -->
+  <section class="mission" data-tab="funciones" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 3 · Funciones</p>
+      <h2>La mesa de crafteo</h2>
+      <p class="lede">Pones ingredientes, aplicas la receta y sale un objeto. Si pones lo mismo, sale lo mismo. Esa mesa es una función: entra <b>x</b>, sale <b>y</b>.</p>
+      <p class="exam">Examen corto 1 · 9.º ej. 3 (hacer la tabla de la función) · Examen corto 2 · 6.º ej. 1 (completar tablas)</p>
+    </div>
+
+    <div class="card">
+      <h3>La máquina expendedora</h3>
+      <p>Metes dinero y la máquina te da un producto. El dinero que metes es <b>x</b>, el producto que sale es <b>y</b>. Lo que decide cuánto producto sale es el <b>programa</b> de la máquina: en matemáticas, eso es la función.</p>
+      <div class="row" style="margin-top:12px">
+        <label class="fld">Programa de la máquina
+          <select id="vm-program" aria-label="Elige el programa de la máquina"></select>
+        </label>
+        <label class="fld" style="flex-direction:row;align-items:center;gap:8px;margin-top:18px">
+          <input type="checkbox" id="vm-broken"> Modo máquina descompuesta
+        </label>
+      </div>
+      <div class="vm-wrap">
+        <div class="vm" id="vm-box">
+          <div class="vm-screen">
+            <p class="vm-rule" id="vm-rule"></p>
+            <p class="vm-code" id="vm-code"></p>
+            <div class="vm-slotrow">
+              <div class="vm-slot" id="vm-slot" aria-label="Ranura de monedas"></div>
+              <div class="vm-display" id="vm-display">?</div>
+            </div>
+          </div>
+          <div class="vm-tray" id="vm-tray" aria-label="Bandeja de productos" aria-live="polite"></div>
+        </div>
+        <div class="vm-controls">
+          <p class="sub">¿Cuánto dinero metes (x)?</p>
+          <div class="hotbar" id="vm-coins"></div>
+          <button class="btn primary" id="vm-insert" style="margin-top:10px">Insertar monedas</button>
+          <p class="msg" id="vm-msg" aria-live="polite" style="margin-top:10px"></p>
+        </div>
+      </div>
+      <table class="tbl" id="vm-table" style="margin-top:14px"></table>
+    </div>
+
+    <div class="card">
+      <h3>1 · Elige una receta</h3>
+      <div class="rules" id="fn-rules" role="group" aria-label="Recetas"></div>
+      <p class="sub" style="margin-top:14px">Inventario. Solo entra lo que está en el dominio de esta receta. Toca un ingrediente.</p>
+      <div class="hotbar" id="fn-hotbar"></div>
+      <div class="machine" id="fn-machine" aria-label="Máquina de la función"></div>
+      <div class="row">
+        <label class="fld">Tu predicción de la salida (opcional)
+          <input type="text" id="fn-guess" inputmode="text" autocomplete="off" placeholder="¿cuánto sale?">
+        </label>
+        <button class="btn primary" id="fn-go" style="align-self:flex-end">Craftear</button>
+      </div>
+      <p class="msg" id="fn-msg" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>2 · La tabla se llena sola</h3>
+        <table class="tbl" id="fn-table"></table>
+        <p class="sub" id="fn-insight" style="margin-top:10px"></p>
+      </div>
+      <div class="card">
+        <h3>Cada craft es un punto</h3>
+        <svg class="plot" id="fn-plot" viewBox="0 0 360 250" role="img" aria-label="Plano con los puntos crafteados"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3 · ¿Máquina o cápsula sorpresa?</h3>
+      <p>Mete el número <b>3</b> varias veces en cada máquina y mira qué pasa.</p>
+      <div class="caps" style="margin-top:12px">
+        <div class="cap"><h4>Máquina A · receta 2x + 1</h4><button class="btn" id="cap-a">Meter el 3</button><div class="logchips" id="cap-a-log"></div><p class="sub" id="cap-a-v"></p></div>
+        <div class="cap"><h4>Máquina B · cápsula sorpresa</h4><button class="btn" id="cap-b">Meter el 3</button><div class="logchips" id="cap-b-log"></div><p class="sub" id="cap-b-v"></p></div>
+      </div>
+      <p style="margin-top:16px"><b>Regla de oro:</b> una misma entrada nunca puede dar dos salidas. Dos entradas distintas sí pueden dar la misma. ¿Cuáles de estas son funciones?</p>
+      <div class="quiz" id="fn-quiz" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h3>4 · Modo reversa</h3>
+      <p>La máquina escupió un resultado. ¿Qué número entró? Piensa en deshacer cada estación en orden contrario.</p>
+      <div class="machine" id="rev-machine"></div>
+      <div class="row">
+        <label class="fld">Entró el número
+          <input type="text" id="rev-in" inputmode="text" autocomplete="off" placeholder="x = ?">
+        </label>
+        <button class="btn primary" id="rev-check" style="align-self:flex-end">Comprobar</button>
+        <button class="btn ghost" id="rev-new" style="align-self:flex-end">Otra máquina</button>
+      </div>
+      <p class="msg" id="rev-msg" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card practice" id="pr-funciones"></div>
+
+  </section>
+
+  <!-- ============ MISIÓN 2 ============ -->
+  <section class="mission" data-tab="ecuaciones" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 2 · Ecuaciones lineales</p>
+      <h2>La balanza perfectamente equilibrada</h2>
+      <p class="lede">Una ecuación es una balanza en equilibrio. Lo que haces en un plato lo haces en el otro, o la rompes. Tu misión: dejar la caja misteriosa sola en un plato.</p>
+      <p class="exam">Examen corto 2 · 8.º ej. 1 y 2 · 9.º ej. 1 y 2 (ecuaciones de uno y dos pasos)</p>
+    </div>
+    <div class="card" id="eq-root"></div>
+
+    <div class="card practice" id="pr-ecuaciones"></div>
+
+  </section>
+
+  <!-- ============ MISIÓN 3 ============ -->
+  <section class="mission" data-tab="desigualdades" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 1 · Desigualdades (5-1, 5-2)</p>
+      <h2>La zona segura y el espejo</h2>
+      <p class="lede">Una ecuación pide un valor. Una desigualdad pide una zona. Explora la recta, descubre dónde se cumple y dibújala. Con números negativos todo se voltea, como en el Mundo del Revés.</p>
+      <p class="exam">Examen corto 2 · 8.º ej. 3 (inecuaciones y recta numérica) · Temas 5-1, 5-2 y 5-3</p>
+    </div>
+
+    <div class="card" id="mirror">
+      <h3>Calentamiento · el espejo</h3>
+      <p>Elige dos números y un multiplicador. Mira qué le pasa al orden.</p>
+      <div class="row" style="margin-top:10px">
+        <label class="fld">a<input type="number" id="mr-a" value="-3" min="-5" max="5" step="1"></label>
+        <label class="fld">b<input type="number" id="mr-b" value="2" min="-5" max="5" step="1"></label>
+        <label class="fld">Multiplicar por
+          <select id="mr-m"><option value="2">2</option><option value="-1" selected>−1</option><option value="-2">−2</option><option value="-3">−3</option></select>
+        </label>
+      </div>
+      <svg class="mirror-svg" id="mr-svg" viewBox="0 0 640 200" role="img" aria-label="Dos rectas numéricas, antes y después de multiplicar"></svg>
+      <p class="readout" id="mr-out" aria-live="polite"></p>
+    </div>
+
+    <div class="card" id="iq-root"></div>
+
+    <div class="card practice" id="pr-desigualdades"></div>
+
+  </section>
+
+  <!-- ============ 5-3 VARIOS PASOS ============ -->
+  <section class="mission" data-tab="varios" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 4 · Tema 5-3</p>
+      <h2>Varios pasos: paréntesis y letras en los dos platos</h2>
+      <p class="lede">Ahora la caja misteriosa está en los dos platos y hay paréntesis que estorban. Primero se limpia cada lado, luego se juntan las letras en un solo plato y al final se resuelve como siempre.</p>
+      <p class="exam">Examen corto 2 · 9.º ej. 3 y 4 · Examen corto 2 · 10.º ej. 4 · Tema 5-3 con desigualdades</p>
+    </div>
+    <div class="card" id="mp-root"></div>
+
+    <div class="card practice" id="pr-varios"></div>
+
+  </section>
+
+  <!-- ============ PENDIENTE ============ -->
+  <section class="mission" data-tab="pendiente" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 5 · Pendiente e intercepto (3.4 y 3.5)</p>
+      <h2>La rampa y el punto de aparición</h2>
+      <p class="lede">Una recta tiene dos datos: dónde aparece el personaje sobre el eje y (el intercepto b) y qué tan empinada es la rampa (la pendiente m). Mueve los controles hasta encajar con la recta punteada.</p>
+      <p class="exam">Libro 3.4 forma pendiente-intercepto · 3.5 forma punto-pendiente</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Controles</h3>
+        <label class="fld">Pendiente m <input type="range" id="pt-m" min="-8" max="8" step="1" value="1"></label>
+        <label class="fld" style="margin-top:10px">Intercepto b <input type="range" id="pt-b" min="-8" max="8" step="1" value="0"></label>
+        <p class="eqn" id="pt-eq" style="margin-top:12px" aria-live="polite"></p>
+        <p class="sub" id="pt-info" style="margin-top:6px"></p>
+        <div class="levels" id="pt-levels" style="margin-top:14px" role="group" aria-label="Retos"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" id="pt-check">Comprobar con la punteada</button>
+          <label class="fld" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="pt-free"> Modo libre</label>
+        </div>
+        <p class="msg" id="pt-msg" aria-live="polite" style="margin-top:8px"></p>
+        <h3 style="margin-top:14px">Punto-pendiente</h3>
+        <label class="fld">Elige un punto de tu recta, x₁ <input type="number" id="pt-x1" min="-5" max="5" step="1" value="2"></label>
+        <p class="readout" id="pt-ps"></p>
+      </div>
+      <div class="card"><h3>El plano</h3><svg class="pl" id="pt-svg" viewBox="0 0 360 360" role="img" aria-label="Plano con la recta"></svg></div>
+    </div>
+
+    <div class="card practice" id="pr-pendiente"></div>
+
+  </section>
+
+  <!-- ============ FORMA ESTÁNDAR ============ -->
+  <section class="mission" data-tab="estandar" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 6 · Tema 4-4</p>
+      <h2>La tienda y la forma estándar</h2>
+      <p class="lede">Tienes un presupuesto exacto y dos objetos con precio. Todas las compras que gastan justo el presupuesto forman una recta: Ax + By = C.</p>
+      <p class="exam">Tema 4-4 · Escribir ecuaciones lineales en forma estándar</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>1 · Gasta el presupuesto exacto</h3>
+        <div class="levels" id="st-shops" role="group" aria-label="Tiendas"></div>
+        <p id="st-rule" style="margin-top:10px;font-weight:600"></p>
+        <div class="row" style="margin-top:10px">
+          <div class="cap" style="min-width:140px"><h4>Espadas (x)</h4><div class="row"><button class="btn" data-st="x-" aria-label="una espada menos">−</button><b id="st-xv" style="font:700 22px var(--f-mono);min-width:28px;text-align:center">0</b><button class="btn" data-st="x+" aria-label="una espada más">+</button></div></div>
+          <div class="cap" style="min-width:140px"><h4>Pociones (y)</h4><div class="row"><button class="btn" data-st="y-" aria-label="una poción menos">−</button><b id="st-yv" style="font:700 22px var(--f-mono);min-width:28px;text-align:center">0</b><button class="btn" data-st="y+" aria-label="una poción más">+</button></div></div>
+        </div>
+        <p class="readout" id="st-spend"></p>
+        <div class="row"><button class="btn primary" id="st-buy">Guardar compra</button><button class="btn" id="st-ext">Ver los extremos</button></div>
+        <p class="msg" id="st-msg" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+      <div class="card"><h3>Todas las compras exactas</h3><svg class="pl" id="st-svg" viewBox="0 0 360 360" role="img" aria-label="Plano con las compras"></svg></div>
+    </div>
+    <div class="card">
+      <h3>2 · Escribe en forma estándar</h3>
+      <div class="levels" id="sf-levels" role="group" aria-label="Ejercicios"></div>
+      <div class="eqcard"><div class="tag">Reglas: A, B y C enteros · A positivo · sin factor común</div><div class="eqn" id="sf-given" aria-live="polite"></div></div>
+      <div class="row" style="margin-top:12px;justify-content:center">
+        <label class="fld">A<input type="text" id="sf-a" inputmode="text" autocomplete="off"></label>
+        <label class="fld">B<input type="text" id="sf-b" inputmode="text" autocomplete="off"></label>
+        <label class="fld">C<input type="text" id="sf-c" inputmode="text" autocomplete="off"></label>
+        <button class="btn primary" id="sf-check" style="align-self:flex-end">Comprobar Ax + By = C</button>
+        <button class="btn" id="sf-hint" style="align-self:flex-end">Pista</button>
+      </div>
+      <p class="msg" id="sf-msg" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card practice" id="pr-estandar"></div>
+
+  </section>
+
+  <!-- ============ REPASO 1 ============ -->
+  <section class="mission" data-tab="repaso1" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Repaso general</p>
+      <h2>Repaso 1 · Temas 1 a 6</h2>
+      <p class="lede">Un repaso mezclado de las primeras seis misiones: desigualdades, ecuaciones, funciones, varios pasos, pendiente e intercepto, y forma estándar. Primero repasa el mapa, con un recordatorio rápido de cada idea, y después resuelve la práctica mezclada: en cada pregunta cambia el tema.</p>
+    </div>
+
+    <div class="card">
+      <h3>Mapa de repaso</h3>
+      <div class="recap-grid" id="recap-grid">
+        <button class="recap-tile" data-go="desigualdades">
+          <span class="rt-ico">🔀</span>
+          <span class="rt-tt">1 · Desigualdades</span>
+          <span class="rt-sub">Una desigualdad define una zona, no un solo punto. Si multiplicas o divides entre un número negativo, el signo se voltea.</span>
+        </button>
+        <button class="recap-tile" data-go="ecuaciones">
+          <span class="rt-ico">⚖️</span>
+          <span class="rt-tt">2 · Ecuaciones</span>
+          <span class="rt-sub">Una ecuación es una balanza equilibrada. Lo que haces en un plato, lo tienes que hacer en el otro.</span>
+        </button>
+        <button class="recap-tile" data-go="funciones">
+          <span class="rt-ico">🥤</span>
+          <span class="rt-tt">3 · Funciones</span>
+          <span class="rt-sub">x entra, y sale, y el programa de la máquina es la función. La misma entrada siempre da la misma salida.</span>
+        </button>
+        <button class="recap-tile" data-go="varios">
+          <span class="rt-ico">🧩</span>
+          <span class="rt-tt">4 · Varios pasos</span>
+          <span class="rt-sub">Primero reparte lo que está en paréntesis, luego junta las letras en un solo lado y al final despeja.</span>
+        </button>
+        <button class="recap-tile" data-go="pendiente">
+          <span class="rt-ico">📈</span>
+          <span class="rt-tt">5 · Pendiente e intercepto</span>
+          <span class="rt-sub">En y = mx + b: m es la inclinación de la recta y b es dónde cruza el eje y.</span>
+        </button>
+        <button class="recap-tile" data-go="estandar">
+          <span class="rt-ico">🛒</span>
+          <span class="rt-tt">6 · Forma estándar</span>
+          <span class="rt-sub">Ax + By = C junta todas las compras que gastan exactamente el mismo presupuesto.</span>
+        </button>
+      </div>
+      <p class="sub" style="margin-top:12px">Toca una tarjeta para repasar esa misión a fondo, o sigue aquí abajo con la práctica mezclada.</p>
+    </div>
+
+    <div class="card practice" id="pr-repaso1"></div>
+
+  </section>
+
+  <!-- ============ EXAMEN 1 ============ -->
+  <section class="mission" data-tab="examen1" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Evaluación</p>
+      <h2>Examen 1 · Temas 1 a 6</h2>
+      <p class="lede">Las mismas seis misiones de Repaso 1 (desigualdades, ecuaciones, funciones, varios pasos, pendiente e intercepto, y forma estándar), pero sin mapa de repaso: aquí se resuelve directo, como en un examen real. Las preguntas son distintas a las de Repaso 1.</p>
+    </div>
+
+    <div class="card practice" id="pr-examen1"></div>
+
+  </section>
+
+  <!-- ============ PARALELAS Y PERPENDICULARES ============ -->
+  <section class="mission" data-tab="rectas" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 7 · Tema 4-5</p>
+      <h2>Rieles y esquinas de noventa grados</h2>
+      <p class="lede">Dos rieles que nunca se tocan tienen la misma pendiente. Dos calles que se cruzan en ángulo recto tienen pendientes que son recíprocas y de signo contrario.</p>
+      <p class="exam">Tema 4-5 · Escribir ecuaciones de rectas paralelas y perpendiculares</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Reto</h3>
+        <div class="levels" id="pp-levels" role="group" aria-label="Retos"></div>
+        <p id="pp-task" style="margin-top:10px;font-weight:600"></p>
+        <label class="fld" style="margin-top:10px">Pendiente de tu recta, m₂ <input type="range" id="pp-m" min="-8" max="8" step="1" value="1"></label>
+        <label class="fld" style="margin-top:10px">Intercepto de tu recta, b₂ <input type="range" id="pp-b" min="-8" max="8" step="1" value="0"></label>
+        <p class="eqn" id="pp-eq" style="margin-top:12px"></p>
+        <p class="readout" id="pp-rel"></p>
+        <div class="row" style="margin-top:8px"><button class="btn primary" id="pp-check">Comprobar</button></div>
+        <p class="msg" id="pp-msg" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+      <div class="card"><h3>El plano</h3><svg class="pl" id="pp-svg" viewBox="0 0 360 360" role="img" aria-label="Dos rectas en el plano"></svg></div>
+    </div>
+    <div class="card">
+      <h3>Clasifica por las pendientes</h3>
+      <div class="quiz" id="pp-quiz"></div>
+    </div>
+
+    <div class="card practice" id="pr-rectas"></div>
+
+  </section>
+
+  <!-- ============ ORDEN DE OPERACIONES ============ -->
+  <section class="mission" data-tab="orden" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 8 · Orden de operaciones (libro 1.4)</p>
+      <h2>La pelea de jefes por niveles</h2>
+      <p class="lede">Cada expresión es un jefe. Solo se le puede pegar en el orden correcto: paréntesis, potencias, multiplicar y dividir, sumar y restar. Toca la operación que va primero.</p>
+      <p class="exam">Exámenes cortos 1 · 6.º ej. 4 · 7.º ej. 5 · 9.º ej. 2 · 10.º ej. 4</p>
+    </div>
+    <div class="card">
+      <div class="levels" id="or-levels" role="group" aria-label="Jefes"></div>
+      <div class="ladder" id="or-ladder"></div>
+      <div class="eqcard"><div class="tag" id="or-tag"></div><div class="expr" id="or-expr" aria-live="polite"></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="or-hint">Pista</button><button class="btn ghost" id="or-reset">Reiniciar jefe</button><span class="sub" id="or-count"></span></div>
+      <p class="msg" id="or-msg" aria-live="polite" style="margin-top:10px"></p>
+      <ol class="log" id="or-log"></ol>
+    </div>
+
+    <div class="card practice" id="pr-orden"></div>
+
+  </section>
+
+  <!-- ============ EXPONENTES ============ -->
+  <section class="mission" data-tab="exponentes" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 9 · Exponentes y notación científica (1.5 y 1.6)</p>
+      <h2>El rumor viral y el reino cuántico</h2>
+      <p class="lede">Un exponente cuenta cuántas veces se multiplica la base. Y la notación científica es mover el punto decimal y contar los saltos.</p>
+      <p class="exam">Examen corto 1 · 6.º ej. 2 y 3 · 7.º ej. 2 y 3</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>1 · Constructor de potencias</h3>
+        <div class="row">
+          <label class="fld">Base<input type="number" id="ex-b" min="1" max="12" step="1" value="2"></label>
+          <label class="fld">Exponente (cuántas veces) <input type="range" id="ex-e" min="1" max="8" step="1" value="4"></label>
+        </div>
+        <div class="logchips" id="ex-chips" style="margin-top:12px"></div>
+        <p class="eqn" id="ex-out" aria-live="polite"></p>
+        <h3 style="margin-top:16px">El rumor viral</h3>
+        <label class="fld">Día <input type="range" id="ex-d" min="0" max="9" step="1" value="3"></label>
+        <p class="readout" id="ex-day"></p>
+        <div class="dots" id="ex-dots" aria-hidden="true"></div>
+      </div>
+      <div class="card">
+        <h3>Escribe como potencia y calcula</h3>
+        <div class="quiz" id="ex-quiz"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>2 · Notación científica: mueve el punto</h3>
+      <div class="levels" id="nc-levels" role="group" aria-label="Retos"></div>
+      <p id="nc-task" style="margin-top:10px;font-weight:600"></p>
+      <div class="eqcard"><div class="eqn" id="nc-num" aria-live="polite"></div><div class="sub" id="nc-exp" style="margin-top:6px"></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="nc-left">◀ Mover el punto a la izquierda</button><button class="btn" id="nc-right">Mover a la derecha ▶</button><button class="btn primary" id="nc-check">Listo</button></div>
+      <p class="msg" id="nc-msg" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card practice" id="pr-exponentes"></div>
+
+  </section>
+
+  <!-- ============ CONJUNTOS ============ -->
+  <section class="mission" data-tab="conjuntos" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 10 · Conjuntos (libro 1.2)</p>
+      <h2>Los inventarios de dos jugadores</h2>
+      <p class="lede">Cada jugador guarda objetos con cierta regla. Lo que tienen los dos es la intersección. Todo lo que tiene al menos uno es la unión.</p>
+      <p class="exam">Libro 1.2 · Conjuntos y otros conceptos básicos</p>
+    </div>
+    <div class="card">
+      <h3>1 · Clasifica las tarjetas</h3>
+      <div class="levels" id="cj-pairs" role="group" aria-label="Pares de conjuntos"></div>
+      <p id="cj-rules" style="margin-top:10px"></p>
+      <p class="sub" style="margin-top:8px">Toca una tarjeta de la bandeja y luego su región.</p>
+      <div class="logchips" id="cj-tray"></div>
+      <div class="row">
+        <button class="btn" data-reg="A">Solo A</button><button class="btn" data-reg="AB">A y B</button><button class="btn" data-reg="B">Solo B</button><button class="btn" data-reg="N">Ninguno</button>
+      </div>
+      <svg class="venn" id="cj-svg" viewBox="0 0 560 270" role="img" aria-label="Diagrama de Venn"></svg>
+      <p class="msg" id="cj-msg" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h3>2 · Operaciones</h3>
+      <div class="row" id="cj-ops" role="group" aria-label="Operaciones"></div>
+      <p class="readout" id="cj-out" aria-live="polite"></p>
+    </div>
+
+    <div class="card practice" id="pr-conjuntos"></div>
+
+  </section>
+
+  <!-- ============ RACIONALES ============ -->
+  <section class="mission" data-tab="racionales" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 11 · Racionales y proporciones</p>
+      <h2>Fracciones, decimales y recetas a escala</h2>
+      <p class="lede">Simplificar es agrupar porciones iguales. Una proporción es una receta a escala: lo que escalas arriba lo escalas abajo.</p>
+      <p class="exam">Examen corto 2 · 8.º ej. 4 y 5 · 9.º ej. 5</p>
+    </div>
+    <div class="card">
+      <h3>1 · Simplifica agrupando</h3>
+      <div class="levels" id="rf-levels" role="group" aria-label="Fracciones"></div>
+      <div class="eqcard"><div class="eqn" id="rf-frac"></div><div class="cells" id="rf-cells" aria-hidden="true"></div></div>
+      <div class="row" style="margin-top:12px">
+        <label class="fld">Dividir numerador y denominador entre<input type="text" id="rf-g" inputmode="numeric" autocomplete="off" placeholder="g"></label>
+        <button class="btn primary" id="rf-go" style="align-self:flex-end">Agrupar</button>
+        <button class="btn ghost" id="rf-reset" style="align-self:flex-end">Reiniciar</button>
+      </div>
+      <p class="msg" id="rf-msg" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>2 · Decimales y fracciones</h3><div class="quiz" id="rd-quiz"></div></div>
+      <div class="card"><h3>3 · Suma de fracciones</h3><div class="quiz" id="rs-quiz"></div></div>
+    </div>
+    <div class="card"><h3>4 · Compara en la recta</h3><div class="quiz" id="rc-quiz"></div></div>
+    <div class="card">
+      <h3>5 · Proporciones: multiplica en cruz</h3>
+      <div id="rp-root"></div>
+    </div>
+
+    <div class="card practice" id="pr-racionales"></div>
+
+  </section>
+
+  <!-- ============ COMPUESTAS ============ -->
+  <section class="mission" data-tab="compuestas" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 12 · Desigualdades compuestas</p>
+      <h2>Las dos cercas</h2>
+      <p class="lede">Una desigualdad compuesta junta dos condiciones con "y" o con "o". Con "y" (intersección), la zona segura es el pasillo <b>entre</b> dos cercas. Con "o" (unión), hay dos salidas: todo lo que queda <b>fuera</b> de las cercas.</p>
+      <p class="exam">Tema 6 · Desigualdades compuestas</p>
+    </div>
+    <div class="card" id="cp-root"></div>
+
+    <div class="card practice" id="pr-compuestas"></div>
+
+  </section>
+
+  <!-- ============ ECUACIONES DE VALOR ABSOLUTO ============ -->
+  <section class="mission" data-tab="abseq" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 13 · Ecuaciones de valor absoluto</p>
+      <h2>El espejo de las dos puertas</h2>
+      <p class="lede">El valor absoluto es una distancia hasta el 0, y una distancia nunca es negativa. Por eso |algo| = c abre dos puertas espejo: el caso donde la expresión vale c, y el caso donde vale −c. Resuelve las dos por separado.</p>
+      <p class="exam">Tema 6 · Ecuaciones de valor absoluto</p>
+    </div>
+    <div class="card" id="ae-root"></div>
+
+    <div class="card practice" id="pr-abseq"></div>
+
+  </section>
+
+  <!-- ============ DESIGUALDADES DE VALOR ABSOLUTO ============ -->
+  <section class="mission" data-tab="absineq" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 14 · Desigualdades de valor absoluto</p>
+      <h2>La frontera con eco</h2>
+      <p class="lede">Una desigualdad con valor absoluto se convierte siempre en una compuesta: <b>&lt;</b> y <b>≤</b> son "y" (el pasillo entre −c y c), mientras que <b>&gt;</b> y <b>≥</b> son "o" (las dos salidas, antes de −c y después de c). Luego se resuelve igual que en la Misión 12.</p>
+      <p class="exam">Tema 6 · Desigualdades de valor absoluto</p>
+    </div>
+    <div class="card">
+      <h3>¿Y si c no es positivo?</h3>
+      <p>Como una distancia nunca es negativa, hay dos casos especiales que no aparecen en los niveles de abajo pero vale la pena conocer: con <b>&lt;</b> o <b>≤</b> y c negativo, no hay ninguna solución (nada puede tener distancia negativa). Con <b>&gt;</b> o <b>≥</b> y c negativo, <b>cualquier</b> número es solución (toda distancia ya es mayor que un negativo). Si c = 0, "&lt;" no tiene solución, "≤" da un solo punto, y "&gt;"/"≥" casi siempre se cumplen.</p>
+    </div>
+    <div id="ad-predict"></div>
+    <div class="card" id="ad-root"></div>
+
+    <div class="card practice" id="pr-absineq"></div>
+
+  </section>
+
+  <!-- ============ SISTEMAS: ELIMINACIÓN ============ -->
+  <section class="mission" data-tab="sistelim" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 15 · Sistemas lineales por eliminación</p>
+      <h2>Cancelar el ingrediente</h2>
+      <p class="lede">Dos ecuaciones son dos recetas con los mismos dos ingredientes (x, y). Si multiplicas una receta entera por un número sigue siendo la misma receta. El truco: multiplica una o las dos para que un ingrediente quede con el mismo peso pero signo opuesto, súmalas, y ese ingrediente se cancela.</p>
+      <p class="exam">Sistemas de ecuaciones lineales · Método de eliminación</p>
+    </div>
+    <div class="card" id="se-root"></div>
+
+    <div class="card practice" id="pr-sistelim"></div>
+
+  </section>
+
+  <!-- ============ SISTEMAS: SUSTITUCIÓN ============ -->
+  <section class="mission" data-tab="sistsust" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 16 · Sistemas lineales por sustitución</p>
+      <h2>La pieza que entra en la otra máquina</h2>
+      <p class="lede">Si ya sabes qué es "y" en una ecuación, esa pieza encaja directo en el lugar de la y de la otra ecuación. Al enchufarla, la otra ecuación se queda con una sola letra, y eso ya sabes resolverlo.</p>
+      <p class="exam">Sistemas de ecuaciones lineales · Método de sustitución</p>
+    </div>
+    <div class="card" id="ss-root"></div>
+
+    <div class="card practice" id="pr-sistsust"></div>
+
+  </section>
+
+  <section class="mission" data-tab="graficar" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 17 · Graficar ecuaciones lineales (3-2)</p>
+      <h2>El puente de bloques</h2>
+      <p class="lede">Para dibujar una recta no hace falta adivinar: llenas una tabla, cada fila te da un bloque (x, y), colocas los bloques en el plano y el puente aparece solo. Si un bloque queda fuera de la línea, hay un error en la tabla.</p>
+      <p class="exam">Guía Midterm 3-2 · pág. 153 · Graficar ecuaciones lineales con una tabla de valores</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="levels" id="gr-levels" role="group" aria-label="Niveles"></div>
+        <div class="eqcard"><div class="tag" id="gr-tag"></div><div class="eqn" id="gr-eq" aria-live="polite"></div></div>
+        <h3 style="margin-top:14px">1 · Llena la tabla</h3>
+        <table class="tbl gr-tbl"><thead><tr><th>x</th><th>y</th><th>punto</th></tr></thead><tbody id="gr-tbody"></tbody></table>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" type="button" id="gr-check">Comprobar tabla</button>
+          <button class="btn" type="button" id="gr-hint">Pista</button>
+          <button class="btn ghost" type="button" id="gr-reset">Reiniciar nivel</button>
+        </div>
+        <p class="msg" id="gr-msg" aria-live="polite" style="margin-top:10px"></p>
+        <div id="gr-plotbox" hidden>
+          <h3 style="margin-top:14px">2 · Coloca los bloques</h3>
+          <p class="sub">Toca el plano en cada punto de la tabla. También puedes escribirlo:</p>
+          <form class="row" id="gr-form" autocomplete="off" style="margin-top:8px">
+            <label class="fld">x <input type="text" id="gr-px" inputmode="text"></label>
+            <label class="fld">y <input type="text" id="gr-py" inputmode="text"></label>
+            <button class="btn" type="submit" style="align-self:flex-end">Colocar</button>
+          </form>
+        </div>
+        <div class="win" id="gr-win" hidden></div>
+      </div>
+      <div class="card">
+        <h3>El plano</h3>
+        <svg class="pl gr-click" id="gr-svg" viewBox="0 0 360 360" role="img" aria-label="Plano para colocar los puntos de la tabla"></svg>
+        <p class="readout" id="gr-hover" aria-live="polite"></p>
+        <p class="sub" id="gr-left"></p>
+      </div>
+    </div>
+
+    <div class="card practice" id="pr-graficar"></div>
+
+  </section>
+
+  <section class="mission" data-tab="tasa" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Misión 18 · Tasa de cambio y modelos lineales (3-4 y 4-2)</p>
+      <h2>El laboratorio de pronósticos</h2>
+      <p class="lede">Cada historia esconde una recta. La tasa de cambio (m) es lo que cambia cada vez que pasa una unidad, y el valor inicial (b) es lo que había al empezar. Con esos dos datos armas el modelo y = mx + b y puedes predecir el futuro.</p>
+      <p class="exam">Guía Midterm 3-4 · pág. 173 (pendiente y tasa de cambio) · 4-2 · pág. 232 (usar la forma pendiente-intercepto)</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="levels" id="tc-levels" role="group" aria-label="Historias"></div>
+        <div class="eqcard"><div class="tag" id="tc-tag"></div><p id="tc-story" style="margin-top:6px"></p><table class="tbl" id="tc-tbl" style="margin-top:8px"></table></div>
+        <div id="tc-steps"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" type="button" id="tc-hint">Pista</button>
+          <button class="btn ghost" type="button" id="tc-reset">Reiniciar historia</button>
+        </div>
+        <p class="msg" id="tc-msg" aria-live="polite" style="margin-top:10px"></p>
+        <div class="win" id="tc-win" hidden></div>
+      </div>
+      <div class="card">
+        <h3>La gráfica</h3>
+        <svg class="pl" id="tc-svg" viewBox="0 0 360 320" role="img" aria-label="Gráfica de la historia con sus datos"></svg>
+        <p class="readout" id="tc-read" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="card practice" id="pr-tasa"></div>
+
+  </section>
+
+  <section class="mission" data-tab="repaso2" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Repaso general</p>
+      <h2>Repaso 2 · Misiones 7 a 18</h2>
+      <p class="lede">Un repaso mezclado de todo lo que viene después del Examen 1: rectas, operaciones, exponentes, conjuntos, racionales, desigualdades compuestas y con valor absoluto, sistemas, gráficas y tasa de cambio. Primero repasa el mapa, con un recordatorio rápido de cada idea, y luego resuelve la práctica mezclada: en cada pregunta cambia el tema.</p>
+    </div>
+
+    <div class="card">
+      <h3>Mapa de repaso</h3>
+      <div class="recap-grid">
+        <button class="recap-tile" data-go="rectas">
+          <span class="rt-ico">🛤️</span>
+          <span class="rt-tt">7 · Paralelas y perpendiculares</span>
+          <span class="rt-sub">Paralelas: misma pendiente. Perpendiculares: pendientes recíprocas opuestas (m₁ · m₂ = −1).</span>
+        </button>
+        <button class="recap-tile" data-go="orden">
+          <span class="rt-ico">⚔️</span>
+          <span class="rt-tt">8 · Orden de operaciones</span>
+          <span class="rt-sub">Paréntesis, exponentes, multiplicación y división (de izquierda a derecha), y al final suma y resta.</span>
+        </button>
+        <button class="recap-tile" data-go="exponentes">
+          <span class="rt-ico">🦠</span>
+          <span class="rt-tt">9 · Exponentes y notación científica</span>
+          <span class="rt-sub">La base se multiplica tantas veces como dice el exponente. En a × 10ⁿ, a va de 1 a menos de 10.</span>
+        </button>
+        <button class="recap-tile" data-go="conjuntos">
+          <span class="rt-ico">🎒</span>
+          <span class="rt-tt">10 · Conjuntos</span>
+          <span class="rt-sub">Unión (∪) junta todo sin repetir. Intersección (∩) deja solo lo que está en los dos.</span>
+        </button>
+        <button class="recap-tile" data-go="racionales">
+          <span class="rt-ico">🍰</span>
+          <span class="rt-tt">11 · Racionales y proporciones</span>
+          <span class="rt-sub">Para sumar fracciones busca un denominador común. En una proporción, multiplica en cruz.</span>
+        </button>
+        <button class="recap-tile" data-go="compuestas">
+          <span class="rt-ico">🚧</span>
+          <span class="rt-tt">12 · Desigualdades compuestas</span>
+          <span class="rt-sub">"Y" es la zona entre las dos cercas (se cumplen ambas). "O" son dos zonas separadas (basta una).</span>
+        </button>
+        <button class="recap-tile" data-go="abseq">
+          <span class="rt-ico">🪞</span>
+          <span class="rt-tt">13 · Ecuaciones con valor absoluto</span>
+          <span class="rt-sub">|algo| = c abre dos puertas: algo = c o algo = −c. Si c es negativo, no hay solución.</span>
+        </button>
+        <button class="recap-tile" data-go="absineq">
+          <span class="rt-ico">📡</span>
+          <span class="rt-tt">14 · Desigualdades con valor absoluto</span>
+          <span class="rt-sub">|algo| &lt; c queda adentro (un "y"). |algo| &gt; c queda afuera (un "o").</span>
+        </button>
+        <button class="recap-tile" data-go="sistelim">
+          <span class="rt-ico">🧪</span>
+          <span class="rt-tt">15 · Sistemas por eliminación</span>
+          <span class="rt-sub">Ajusta los coeficientes para que una letra se cancele al sumar las ecuaciones.</span>
+        </button>
+        <button class="recap-tile" data-go="sistsust">
+          <span class="rt-ico">🔌</span>
+          <span class="rt-tt">16 · Sistemas por sustitución</span>
+          <span class="rt-sub">Despeja una letra y enchúfala en la otra ecuación: queda una sola incógnita.</span>
+        </button>
+        <button class="recap-tile" data-go="graficar">
+          <span class="rt-ico">🧱</span>
+          <span class="rt-tt">17 · Graficar rectas</span>
+          <span class="rt-sub">Llena una tabla, cada fila es un punto (x, y) y, si están bien, quedan alineados en una recta.</span>
+        </button>
+        <button class="recap-tile" data-go="tasa">
+          <span class="rt-ico">🔮</span>
+          <span class="rt-tt">18 · Tasa de cambio y modelos</span>
+          <span class="rt-sub">m es lo que cambia por cada unidad y b lo que había al inicio. Con y = mx + b puedes predecir.</span>
+        </button>
+      </div>
+      <p class="sub" style="margin-top:12px">Toca una tarjeta para repasar esa misión a fondo, o sigue aquí abajo con la práctica mezclada.</p>
+    </div>
+
+    <div class="card practice" id="pr-repaso2"></div>
+
+  </section>
+
+  <section class="mission" data-tab="examen2" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Evaluación</p>
+      <h2>Examen 2 · Misiones 7 a 18</h2>
+      <p class="lede">Los mismos doce temas del Repaso 2, pero sin mapa de repaso: aquí se resuelve directo, como en un examen real. Ninguna pregunta se repite con las del Repaso 2.</p>
+    </div>
+
+    <div class="card practice" id="pr-examen2"></div>
+
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/00-core.js"></script>
+<script src="js/10-funciones.js"></script>
+<script src="js/20-motor.js"></script>
+<script src="js/21-ecuaciones.js"></script>
+<script src="js/22-desigualdades.js"></script>
+<script src="js/23-compuestas.js"></script>
+<script src="js/24-abs-ecuaciones.js"></script>
+<script src="js/25-abs-desigualdades.js"></script>
+<script src="js/30-motor-varios-plano.js"></script>
+<script src="js/31-pendiente.js"></script>
+<script src="js/32-estandar.js"></script>
+<script src="js/33-rectas.js"></script>
+<script src="js/34-varios.js"></script>
+<script src="js/35-sistemas-eliminacion.js"></script>
+<script src="js/36-sistemas-sustitucion.js"></script>
+<script src="js/37-graficar.js"></script>
+<script src="js/38-tasa.js"></script>
+<script src="js/40-orden.js"></script>
+<script src="js/41-exponentes.js"></script>
+<script src="js/42-conjuntos.js"></script>
+<script src="js/43-racionales.js"></script>
+<script src="js/60-practice-banks.js"></script>
+<script src="js/61-practice-ui.js"></script>
+<script src="js/50-reset.js"></script>
+</body>
+</html>

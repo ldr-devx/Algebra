@@ -1,0 +1,73 @@
+/* SalvaCursos · página de inicio. Misma paleta que los talleres, en tema oscuro (predeterminado) y claro. */
+:root{
+  --bg:#11151c; --panel:#1a202a; --panel2:#232b38; --line:#34415a;
+  --fg:#e9eef6; --muted:#9aa6bb; --lime:#b9f43a; --lime-ink:#10190a;
+  --cyan:#52d9ff; --pink:#ff5d9e; --amber:#ffc24b; --red:#ff6a55;
+  --shadow:#0009; --glow:#52d9ff22;
+  --f-display:'Silkscreen','Courier New',monospace;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#eef1f6; --panel:#ffffff; --panel2:#f1f4f9; --line:#c6cfdd;
+  --fg:#131a26; --muted:#566275; --lime:#3f8a00; --lime-ink:#ffffff;
+  --cyan:#0a7fb3; --pink:#cf2f68; --amber:#b56a00; --red:#d63a26;
+  --shadow:#18243426; --glow:#0a7fb314;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 15% -10%,var(--glow),transparent 60%),var(--bg);color:var(--fg);font:18px/1.55 var(--f-body);
+  padding:clamp(20px,4vw,56px) max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.page{max-width:1280px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* cabecera */
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.brandrow{display:flex;align-items:center;gap:clamp(14px,2vw,26px);min-width:0}
+.logo{width:clamp(72px,9vw,120px);height:auto;flex-shrink:0;filter:drop-shadow(0 6px 14px var(--shadow));animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+h1{margin:0;font:900 clamp(40px,7vw,84px)/1 var(--f-body);letter-spacing:-.02em}
+h1 span{color:var(--red)}
+.tag{margin:8px 0 0;color:var(--muted);font-size:clamp(17px,1.6vw,21px)}
+.themebtn{font:700 15px var(--f-body);padding:10px 16px;border:2px solid var(--line);background:var(--panel2);color:var(--fg);border-radius:999px;cursor:pointer;box-shadow:0 3px 0 var(--shadow)}
+.themebtn:hover{border-color:var(--muted)}
+.intro{margin:0;max-width:72ch;font-size:clamp(18px,1.5vw,21px)}
+
+/* tarjetas de curso */
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+@media (max-width:820px){.courses{grid-template-columns:minmax(0,1fr)}}
+.course{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;
+  box-shadow:0 6px 0 var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
+.course:hover{transform:translateY(-4px);box-shadow:0 10px 0 var(--shadow)}
+.course.alg:hover{border-color:var(--lime)} .course.calc:hover{border-color:var(--cyan)}
+.art{background:var(--panel2);border-bottom:2px solid var(--line);padding:18px 18px 8px;display:grid;place-items:center}
+.art svg{width:min(100%,360px);height:auto;overflow:visible}
+.body{padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:12px;flex:1}
+.kicker{margin:0;font:400 13px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px}
+.new{font:700 11px var(--f-mono);letter-spacing:.06em;color:var(--lime-ink);background:var(--lime);padding:2px 8px;border-radius:999px}
+.course h2{margin:0;font:800 clamp(24px,2.4vw,32px)/1.15 var(--f-body)}
+.desc{margin:0;color:var(--muted)}
+.topics{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.topics li{font:600 14px var(--f-body);padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel2)}
+.foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.xp{font:700 14px var(--f-mono);color:var(--muted)}
+.go{font:800 17px var(--f-body);padding:10px 20px;border-radius:999px;background:var(--lime);color:var(--lime-ink)}
+.course.calc .go{background:var(--cyan);color:var(--bg)}
+:root[data-theme="light"] .course.calc .go{color:#fff}
+
+/* ilustraciones */
+.s-muted{stroke:var(--muted)} .s-fg{stroke:var(--fg)} .s-lime{stroke:var(--lime)} .s-cyan{stroke:var(--cyan)} .s-pink{stroke:var(--pink)}
+.f-amber{fill:var(--amber)} .f-soft{fill:var(--panel)}
+.art text{font:700 15px var(--f-mono);text-anchor:middle}
+.t-lime{fill:var(--lime)} .t-cyan{fill:var(--cyan)}
+.t-int{font:400 64px/1 'Times New Roman',serif!important;fill:var(--cyan);text-anchor:start!important}
+.tilt{transform-origin:110px 40px;animation:tilt 4s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.bars rect{fill:var(--amber);opacity:.55;stroke:var(--panel2);stroke-width:1.5}
+.course:hover .bars rect{opacity:.85}
+@media (prefers-reduced-motion:reduce){.tilt{animation:none}}
+
+.bottom{color:var(--muted);font-size:15px;text-align:center}
+.bottom p{margin:0}
