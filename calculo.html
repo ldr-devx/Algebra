@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taller de Cálculo Integral</title>
+<script>try { if (localStorage.getItem('taller-tema') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/calculo.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <p class="crumb"><a href="index.html">← Taller de Álgebra</a></p>
+      <h1>Taller de Cálculo Integral</h1>
+      <p>Aplicaciones de la integral definida (Matemática 2 · guía del examen final). Cada tema se ve, se mueve y se arma pieza por pieza: rebanar, sumar y llegar al límite.</p>
+    </div>
+    <div class="topright">
+      <button class="btn sm theme-btn" id="theme-btn" type="button" aria-pressed="false">☀ Modo claro</button>
+      <div class="xp" aria-live="polite">
+        <div class="lbl"><span id="lvl">Nivel 1</span><span id="xpn">0 XP</span></div>
+        <div class="bar"><i id="xpbar"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Temas">
+    <button class="tab" role="tab" data-tab="inicio">Menú</button>
+    <button class="tab" role="tab" data-tab="area">1 · Área</button>
+    <button class="tab" role="tab" data-tab="discos">2 · Discos</button>
+    <button class="tab" role="tab" data-tab="envolventes">3 · Envolventes</button>
+    <button class="tab" role="tab" data-tab="secciones">4 · Secciones</button>
+    <button class="tab" role="tab" data-tab="arco">5 · Arco</button>
+    <button class="tab" role="tab" data-tab="superficie">6 · Superficie</button>
+    <button class="tab" role="tab" data-tab="promedio">7 · Promedio</button>
+    <button class="tab" role="tab" data-tab="trabajo">8 · Trabajo</button>
+    <button class="tab" role="tab" data-tab="hidro">9 · Hidrostática</button>
+  </nav>
+
+  <!-- ============ MENÚ ============ -->
+  <section class="mission" data-tab="inicio">
+    <div class="mhead">
+      <p class="eyebrow">Menú principal</p>
+      <h2>Una sola idea, nueve aplicaciones</h2>
+      <p class="lede">Todos los temas de la guía usan el MISMO truco: partir algo difícil en rebanadas sencillas, sumar las rebanadas y dejar que se vuelvan infinitamente delgadas. Esa suma límite es la integral.</p>
+    </div>
+    <div class="idea">
+      <div class="ic"><b>1 · Rebanar</b><span>Corta la región, el sólido, la curva o el tanque en pedazos tan finos que cada uno sea fácil: un rectángulo, un disco, un tubo, un segmento, una capa.</span></div>
+      <div class="ic"><b>2 · Sumar</b><span>Calcula la medida de UNA rebanada (área, volumen, longitud, trabajo, fuerza) y súmalas todas: es una suma de Riemann.</span></div>
+      <div class="ic"><b>3 · Límite</b><span>Haz las rebanadas cada vez más delgadas (n → ∞). La suma se convierte en ∫ y el resultado es exacto.</span></div>
+    </div>
+    <div class="card">
+      <div class="xp" style="width:100%"><div class="lbl"><span>Avance total</span><span id="menu-pct">0%</span></div><div class="bar"><i id="menu-bar"></i></div></div>
+    </div>
+    <div class="menu" id="menu-grid"></div>
+    <div class="card">
+      <h3>Cómo usarlo en clase</h3>
+      <ul class="howto">
+        <li>Cada tema tiene un <b>laboratorio</b> (gráficas que se arrastran, sólidos 3D que se giran con el mouse o el dedo), un <b>ejercicio guiado</b> con los problemas de la guía y una <b>práctica</b> de 36 ejercicios.</li>
+        <li>Los botones "Verlo en la gráfica" de los pasos guiados cargan la figura exacta del ejercicio en el laboratorio.</li>
+        <li>Las respuestas se escriben como expresión: <code>32/3</code>, <code>4π</code> o <code>4pi</code>, <code>13π/45</code>, <code>155/√2</code>, <code>ln(√2+1)</code>, <code>1.04e5</code>. Se aceptan respuestas redondeadas.</li>
+      </ul>
+      <div class="row" style="margin-top:12px"><button class="btn" id="reset-ask">Reiniciar todos los avances</button></div>
+      <div class="ask" id="reset-box" hidden>
+        <b>¿Seguro? Se borran el XP y todo el avance de Cálculo.</b>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="reset-yes">Sí, empezar de cero</button><button class="btn" id="reset-no">Cancelar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1 · ÁREA ============ -->
+  <section class="mission" data-tab="area" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 1 · Área entre curvas</p>
+      <h2>Rebanar, sumar, llegar al límite</h2>
+      <p class="lede">El área entre dos curvas se llena con rectángulos delgados. Cada uno mide (curva de arriba − curva de abajo) × Δx. Súmalos, hazlos infinitamente delgados y obtienes la integral. Este tema es la base de TODOS los demás.</p>
+      <p class="exam">Guía semana 15 · ejercicio 1 · Caso I (dx) y Caso II (dy)</p>
+    </div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <div class="chips" id="ar-pre" role="group" aria-label="Región"></div>
+        <div class="cvw"><canvas id="ar-cv" role="img" aria-label="Región entre curvas con rectángulos de Riemann"></canvas></div>
+        <p class="hint">Arrastra sobre la gráfica para elegir el rectángulo típico. <span class="k pink">y<sub>S</sub> / x<sub>R</sub></span> curva superior o derecha · <span class="k cyan">y<sub>I</sub> / x<sub>L</sub></span> inferior o izquierda.</p>
+        <div class="meter"><span>suma / área exacta</span><div class="bar"><i id="ar-bar"></i></div></div>
+      </div>
+      <div class="card side">
+        <h3>Controles</h3>
+        <div class="chips" id="ar-dir" role="group" aria-label="Dirección"></div>
+        <label class="ctl">Número de rectángulos n<div id="ar-n" class="rng"></div></label>
+        <div class="chips" id="ar-kind" role="group" aria-label="Punto de muestra"></div>
+        <div class="row"><button class="btn primary" id="ar-play" type="button">▶ Animar n → ∞</button><button class="btn" id="ar-build" type="button">Construir uno a uno</button></div>
+        <div class="readout kvs" id="ar-read" aria-live="polite"></div>
+        <div class="formula" id="ar-form"></div>
+      </div>
+    </div>
+    <div class="card" id="ar-guide"></div>
+    <div class="card practice" id="pr-area"></div>
+  </section>
+
+  <!-- ============ 2 · DISCOS ============ -->
+  <section class="mission" data-tab="discos" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 2 · Volúmenes: discos y arandelas</p>
+      <h2>Girar la región para crear un sólido</h2>
+      <p class="lede">Cuando una región gira alrededor de una recta, barre un sólido de revolución. Si rebanamos PERPENDICULAR al eje, cada rebanada gira y forma un disco (π R² Δx), o una arandela con hueco (π(R² − r²) Δx) si la región no toca el eje.</p>
+      <p class="exam">Guía semana 15 · ejercicios 2 (figura del cuadrado con y = ∜x) y 3</p>
+    </div>
+    <div class="chips" id="dc-pre" role="group" aria-label="Ejercicio"></div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <h3>La región y el eje</h3>
+        <div class="cvw"><canvas id="dc-cv2" role="img" aria-label="Región plana y eje de giro"></canvas></div>
+        <p class="hint">Verde: la región. Rosado punteado: el eje de giro. Celeste tenue: su reflejo (el otro lado del sólido). Arrastra para mover la rebanada.</p>
+      </div>
+      <div class="card stage">
+        <h3>El sólido en 3D</h3>
+        <div class="cvw"><canvas id="dc-cv3" role="img" aria-label="Sólido de revolución en 3D; arrastra para girar la vista"></canvas></div>
+        <div class="row cam" id="dc-cam"></div>
+        <p class="hint">Arrastra para girar la cámara.</p>
+      </div>
+    </div>
+    <div class="card side wide">
+      <div class="ctlgrid">
+        <div>
+          <label class="ctl">Ángulo de giro de la región<div id="dc-sweep" class="rng"></div></label>
+          <div class="row"><button class="btn primary" id="dc-play" type="button">▶ Girar 360°</button></div>
+          <div class="chips" id="dc-mode" role="group" aria-label="Qué mostrar"></div>
+          <label class="ctl">Posición de la rebanada<div id="dc-t" class="rng"></div></label>
+          <label class="ctl">Número de rebanadas n<div id="dc-n" class="rng"></div></label>
+        </div>
+        <div>
+          <div class="readout kvs" id="dc-read" aria-live="polite"></div>
+          <div class="meter"><span>suma / volumen exacto</span><div class="bar"><i id="dc-bar"></i></div></div>
+          <div class="formula" id="dc-form"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="dc-guide"></div>
+    <div class="card" id="dc-guide2"></div>
+    <div class="card practice" id="pr-discos"></div>
+  </section>
+
+  <!-- ============ 3 · ENVOLVENTES ============ -->
+  <section class="mission" data-tab="envolventes" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 3 · Volúmenes: envolventes cilíndricas</p>
+      <h2>Capas de cebolla que se desenrollan</h2>
+      <p class="lede">Ahora la rebanada es PARALELA al eje. Al girar no forma un disco sino un tubo delgado (una envolvente). Si lo cortas y lo desenrollas, es casi una lámina rectangular: largo 2πp, alto h, grosor Δx. Volumen: 2π·p·h·Δx.</p>
+      <p class="exam">Guía semana 15 · ejercicio 4</p>
+    </div>
+    <div class="chips" id="sh-pre" role="group" aria-label="Ejercicio"></div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <h3>La región y el eje</h3>
+        <div class="cvw"><canvas id="sh-cv2" role="img" aria-label="Región plana y eje de giro"></canvas></div>
+        <p class="hint">La rebanada naranja es paralela al eje rosado. <b>p</b> = distancia al eje, <b>h</b> = largo de la rebanada.</p>
+      </div>
+      <div class="card stage">
+        <h3>El sólido en 3D</h3>
+        <div class="cvw"><canvas id="sh-cv3" role="img" aria-label="Sólido de revolución con una envolvente cilíndrica"></canvas></div>
+        <div class="row cam" id="sh-cam"></div>
+      </div>
+    </div>
+    <div class="card side wide">
+      <div class="ctlgrid">
+        <div>
+          <label class="ctl">Desenrollar la envolvente<div id="sh-unroll" class="rng"></div></label>
+          <div class="row"><button class="btn primary" id="sh-unplay" type="button">▶ Desenrollar / enrollar</button><button class="btn" id="sh-play" type="button">Girar 360°</button></div>
+          <label class="ctl">Ángulo de giro de la región<div id="sh-sweep" class="rng"></div></label>
+          <div class="chips" id="sh-mode" role="group" aria-label="Qué mostrar"></div>
+          <label class="ctl">Posición de la rebanada<div id="sh-t" class="rng"></div></label>
+          <label class="ctl">Número de envolventes n<div id="sh-n" class="rng"></div></label>
+        </div>
+        <div>
+          <div class="readout kvs" id="sh-read" aria-live="polite"></div>
+          <div class="meter"><span>suma / volumen exacto</span><div class="bar"><i id="sh-bar"></i></div></div>
+          <div class="formula" id="sh-form"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="sh-guide"></div>
+    <div class="card practice" id="pr-envolventes"></div>
+  </section>
+
+  <!-- ============ 4 · SECCIONES ============ -->
+  <section class="mission" data-tab="secciones" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 4 · Volúmenes por secciones transversales conocidas</p>
+      <h2>Rebanadas de forma conocida</h2>
+      <p class="lede">No todos los sólidos salen de girar algo. Si conoces el área A(x) de cada rebanada (un cuadrado, un triángulo, un semicírculo…), el volumen es V = ∫ A(x) dx. Dicho de otra forma: el volumen es el ÁREA bajo la gráfica de A(x).</p>
+      <p class="exam">Guía semana 15 · ejercicios 5 (base circular con secciones cuadradas) y 6 (pirámide)</p>
+    </div>
+    <div class="chips" id="sc-pre" role="group" aria-label="Sólido"></div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <h3>El sólido en 3D</h3>
+        <div class="cvw"><canvas id="sc-cv3" role="img" aria-label="Sólido formado por secciones transversales"></canvas></div>
+        <div class="row cam" id="sc-cam"></div>
+        <p class="hint">Verde: la base. Arrastra para girar.</p>
+      </div>
+      <div class="card stage">
+        <h3>La gráfica de A(x)</h3>
+        <div class="cvw"><canvas id="sc-cv2" role="img" aria-label="Gráfica del área de la sección"></canvas></div>
+        <p class="hint">Cada rebanada del sólido es un rectángulo aquí: alto A, ancho Δx. Arrastra para recorrer las secciones.</p>
+        <div class="meter"><span>volumen acumulado / exacto</span><div class="bar"><i id="sc-bar"></i></div></div>
+      </div>
+    </div>
+    <div class="card side wide">
+      <div class="ctlgrid">
+        <div>
+          <div class="chips" id="sc-mode" role="group" aria-label="Qué mostrar"></div>
+          <div class="row"><button class="btn primary" id="sc-play" type="button">▶ Apilar rebanadas</button><button class="btn" id="sc-sweep" type="button">Recorrer secciones</button></div>
+          <label class="ctl">Número de rebanadas n<div id="sc-n" class="rng"></div></label>
+          <label class="ctl">Posición de la sección<div id="sc-pos" class="rng"></div></label>
+          <label class="ctl">Radio de la base r<div id="sc-r" class="rng"></div></label>
+          <label class="ctl">Lado de la base L<div id="sc-L" class="rng"></div></label>
+          <label class="ctl">Altura h<div id="sc-H" class="rng"></div></label>
+        </div>
+        <div>
+          <div class="readout kvs" id="sc-read" aria-live="polite"></div>
+          <div class="formula" id="sc-form"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="sc-guide"></div>
+    <div class="card practice" id="pr-secciones"></div>
+  </section>
+
+  <!-- ============ 5 · ARCO ============ -->
+  <section class="mission" data-tab="arco" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 5 · Longitud de arco</p>
+      <h2>Medir una curva con reglas rectas</h2>
+      <p class="lede">No podemos medir una curva con una regla, pero sí muchos segmentos rectos pegados a ella. Cada segmento mide √(Δx² + Δy²) por Pitágoras. Al afinar la poligonal, la suma tiende a la longitud de la curva: L = ∫ √(1 + f'(x)²) dx.</p>
+      <p class="exam">Guía semana 15 · ejercicio 7</p>
+    </div>
+    <div class="chips" id="ac-pre" role="group" aria-label="Curva"></div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <div class="cvw"><canvas id="ac-cv" role="img" aria-label="Curva y poligonal que la aproxima"></canvas></div>
+        <p class="hint">Arrastra para elegir un segmento. "Estirar" endereza la poligonal sobre una recta: la marca verde es la longitud exacta.</p>
+        <div class="meter"><span>suma / longitud exacta</span><div class="bar"><i id="ac-bar"></i></div></div>
+      </div>
+      <div class="card side">
+        <h3>Lupa sobre el segmento</h3>
+        <div class="cvw zoomw"><canvas id="ac-zoom" role="img" aria-label="Triángulo Δx, Δy, ΔL ampliado"></canvas></div>
+        <label class="ctl">Número de segmentos n<div id="ac-n" class="rng"></div></label>
+        <label class="ctl">Estirar la poligonal<div id="ac-u" class="rng"></div></label>
+        <div class="row"><button class="btn primary" id="ac-stretch" type="button">▶ Estirar / volver</button><button class="btn" id="ac-play" type="button">Animar n → ∞</button></div>
+        <div class="readout kvs" id="ac-read" aria-live="polite"></div>
+        <div class="formula" id="ac-form"></div>
+      </div>
+    </div>
+    <div class="card" id="ac-guide"></div>
+    <div class="card practice" id="pr-arco"></div>
+  </section>
+
+  <!-- ============ 6 · SUPERFICIE ============ -->
+  <section class="mission" data-tab="superficie" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 6 · Área de una superficie de revolución</p>
+      <h2>La piel del sólido, banda por banda</h2>
+      <p class="lede">Ahora no giramos una región, sino solo la CURVA. Cada segmento de la poligonal, al girar, forma una banda (un tronco de cono) de área ≈ 2π·r·ΔL. Por eso aparece la raíz de la longitud de arco: S = 2π ∫ r √(1 + f'²) dx.</p>
+      <p class="exam">Guía semana 15 · ejercicio 8</p>
+    </div>
+    <div class="chips" id="sf-pre" role="group" aria-label="Curva"></div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <h3>La curva y el radio</h3>
+        <div class="cvw"><canvas id="sf-cv2" role="img" aria-label="Curva, poligonal y radio de giro"></canvas></div>
+        <p class="hint">Arrastra para elegir una banda.</p>
+      </div>
+      <div class="card stage">
+        <h3>La superficie en 3D</h3>
+        <div class="cvw"><canvas id="sf-cv3" role="img" aria-label="Superficie de revolución formada por bandas"></canvas></div>
+        <div class="row cam" id="sf-cam"></div>
+      </div>
+    </div>
+    <div class="card side wide">
+      <div class="ctlgrid">
+        <div>
+          <div class="chips" id="sf-mode" role="group" aria-label="Qué mostrar"></div>
+          <label class="ctl">Ángulo de giro<div id="sf-sweep" class="rng"></div></label>
+          <div class="row"><button class="btn primary" id="sf-play" type="button">▶ Girar 360°</button></div>
+          <label class="ctl">Número de bandas n<div id="sf-n" class="rng"></div></label>
+        </div>
+        <div>
+          <div class="readout kvs" id="sf-read" aria-live="polite"></div>
+          <div class="meter"><span>suma / área exacta</span><div class="bar"><i id="sf-bar"></i></div></div>
+          <div class="formula" id="sf-form"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="sf-guide"></div>
+    <div class="card practice" id="pr-superficie"></div>
+  </section>
+
+  <!-- ============ 7 · PROMEDIO ============ -->
+  <section class="mission" data-tab="promedio" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 7 · Valor promedio, teorema del valor medio y RMS</p>
+      <h2>Nivelar el agua</h2>
+      <p class="lede">Imagina que el área bajo la curva es agua dentro de una pecera con forma de f. Si la dejas reposar, se nivela en un rectángulo de la MISMA área. Su altura es el valor promedio f<sub>ave</sub>. El teorema del valor medio dice que la curva cruza ese nivel al menos una vez, en un punto c.</p>
+      <p class="exam">Guía semana 15 · ejercicios 9 y 10 (el voltaje de tu casa)</p>
+    </div>
+    <div class="chips" id="pm-pre" role="group" aria-label="Función"></div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <div class="cvw"><canvas id="pm-cv" role="img" aria-label="Área bajo la curva que se nivela en un rectángulo"></canvas></div>
+        <p class="hint">Arrastra sobre la gráfica para proponer TU altura h y comparar áreas.</p>
+      </div>
+      <div class="card side">
+        <h3>Controles</h3>
+        <label class="ctl">Nivelar el agua<div id="pm-u" class="rng"></div></label>
+        <div class="row"><button class="btn primary" id="pm-play" type="button">▶ Nivelar / volver</button></div>
+        <div class="readout kvs" id="pm-read" aria-live="polite"></div>
+        <div class="formula" id="pm-form"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>El voltímetro: valor RMS</h3>
+      <p class="sub" style="margin-bottom:10px">El voltaje de un enchufe oscila entre +A y −A: su promedio es 0, ¡y aun así hace funcionar tu refrigerador! El voltímetro mide el RMS: la raíz del promedio de E². Nivela E²: se queda en A²/2, y su raíz es A/√2.</p>
+      <div class="rms">
+        <div class="rms-plots">
+          <div class="cvw"><canvas id="rms-cv" role="img" aria-label="Onda de voltaje"></canvas></div>
+          <div class="cvw"><canvas id="rms-cv2" role="img" aria-label="Voltaje al cuadrado y su promedio"></canvas></div>
+        </div>
+        <div class="rms-side">
+          <div class="meterbox"><small>Voltímetro (RMS)</small><b><span id="rms-volt">109.6</span> V</b><small>instantáneo: <span id="rms-inst">0</span> V</small></div>
+          <label class="ctl">Amplitud A<div id="rms-a" class="rng"></div></label>
+          <div class="row"><button class="btn" id="rms-155" type="button">Casa: 155 V pico</button><button class="btn" id="rms-220" type="button">Necesito 220 V RMS</button></div>
+          <label class="ctl">Nivelar E²<div id="rms-lvl" class="rng"></div></label>
+          <div class="row"><button class="btn primary" id="rms-play" type="button">▶ Nivelar E²</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="pm-guide"></div>
+    <div class="card practice" id="pr-promedio"></div>
+  </section>
+
+  <!-- ============ 8 · TRABAJO ============ -->
+  <section class="mission" data-tab="trabajo" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 8 · Trabajo</p>
+      <h2>Resortes y tanques que se vacían</h2>
+      <p class="lede">Con fuerza constante, W = F·d. Pero un resorte cuesta más cuanto más lo estiras (F = kx), y en un tanque cada capa de agua sube una distancia DIFERENTE. Solución: rebanar. ΔW = F(x)·Δx en el resorte; ΔW = (peso de la capa)·(distancia) en el tanque.</p>
+      <p class="exam">Guía semana 15 · ejercicios 11 (resorte) y 12 (tanques)</p>
+    </div>
+    <div class="card">
+      <h3>El resorte (ley de Hooke)</h3>
+      <div class="cvw"><canvas id="sp-cv" role="img" aria-label="Resorte que se estira; arrastra el bloque"></canvas></div>
+      <div class="lab tight">
+        <div>
+          <div class="cvw"><canvas id="sp-cv2" role="img" aria-label="Gráfica de fuerza contra estiramiento"></canvas></div>
+          <p class="hint">Área naranja bajo F = kx = trabajo realizado. Arrastra el bloque.</p>
+        </div>
+        <div>
+          <label class="ctl">Desde (largo del resorte)<div id="sp-from" class="rng"></div></label>
+          <label class="ctl">Hasta<div id="sp-to" class="rng"></div></label>
+          <div class="row"><button class="btn primary" id="sp-play" type="button">▶ Estirar</button></div>
+          <div class="readout kvs" id="sp-read" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="chips" id="tk-pre" role="group" aria-label="Tanque"></div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <h3>El tanque</h3>
+        <div class="cvw"><canvas id="tk-cv" role="img" aria-label="Tanque con agua y capa que sube a la salida"></canvas></div>
+        <p class="hint">Arrastra para elegir una capa. "Bombear" sube las capas una a una hasta la salida.</p>
+      </div>
+      <div class="card side">
+        <h3>Trabajo de cada capa</h3>
+        <div class="cvw"><canvas id="tk-cv2" role="img" aria-label="Trabajo por unidad de profundidad"></canvas></div>
+        <label class="ctl">Profundidad de la capa<div id="tk-y" class="rng"></div></label>
+        <div class="row"><button class="btn primary" id="tk-play" type="button">▶ Bombear</button><button class="btn" id="tk-reset" type="button">Llenar de nuevo</button></div>
+        <div class="readout kvs" id="tk-read" aria-live="polite"></div>
+        <div class="formula" id="tk-form"></div>
+      </div>
+    </div>
+    <div class="card" id="tb-guide"></div>
+    <div class="card practice" id="pr-trabajo"></div>
+  </section>
+
+  <!-- ============ 9 · HIDROSTÁTICA ============ -->
+  <section class="mission" data-tab="hidro" hidden>
+    <div class="mhead">
+      <p class="eyebrow">Tema 9 · Presión y fuerza hidrostática</p>
+      <h2>Más hondo, más empuje</h2>
+      <p class="lede">Si buceas, sientes más presión cuanto más bajas: P = ρgh. Sobre una placa vertical, la parte de abajo empuja más que la de arriba. Por eso la cortamos en franjas horizontales (cada una a su profundidad) y sumamos: F = ρg ∫ h·L(h) dh.</p>
+      <p class="exam">Guía semana 15 · ejercicio 13</p>
+    </div>
+    <div class="chips" id="hd-pre" role="group" aria-label="Placa"></div>
+    <div class="lab viz-anchor">
+      <div class="card stage">
+        <div class="hdw">
+          <div class="cvw"><canvas id="hd-cv" role="img" aria-label="Placa sumergida en agua con franjas y flechas de presión"></canvas></div>
+          <div class="gauge" aria-hidden="true"><small>P</small><div class="tube"><i id="hd-gauge"></i></div><b id="hd-p">0 kPa</b></div>
+        </div>
+        <p class="hint">Las flechas celestes crecen con la profundidad. Las franjas más oscuras soportan más presión. Arrastra para elegir una franja.</p>
+      </div>
+      <div class="card side">
+        <h3>Controles</h3>
+        <label class="ctl">Profundidad del borde superior<div id="hd-d" class="rng"></div></label>
+        <label class="ctl">Número de franjas n<div id="hd-n" class="rng"></div></label>
+        <div class="row"><button class="btn primary" id="hd-play" type="button">▶ Sumergir</button></div>
+        <div class="readout kvs" id="hd-read" aria-live="polite"></div>
+        <div class="formula" id="hd-form"></div>
+      </div>
+    </div>
+    <div class="card" id="hd-guide"></div>
+    <div class="card practice" id="pr-hidro"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script src="js/calc/00-core.js"></script>
+<script src="js/calc/01-plot2d.js"></script>
+<script src="js/calc/02-solid3d.js"></script>
+<script src="js/calc/03-guide.js"></script>
+<script src="js/calc/10-area.js"></script>
+<script src="js/calc/20-revolucion.js"></script>
+<script src="js/calc/21-discos.js"></script>
+<script src="js/calc/22-envolventes.js"></script>
+<script src="js/calc/23-secciones.js"></script>
+<script src="js/calc/30-arco.js"></script>
+<script src="js/calc/31-superficie.js"></script>
+<script src="js/calc/40-promedio.js"></script>
+<script src="js/calc/50-trabajo.js"></script>
+<script src="js/calc/51-hidro.js"></script>
+<script src="js/calc/60-banks.js"></script>
+<script src="js/61-practice-ui.js"></script>
+<script src="js/calc/99-init.js"></script>
+</body>
+</html>

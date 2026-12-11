@@ -15,7 +15,20 @@ El avance y los XP se guardan en el navegador (localStorage). El botón "Reinici
   - `60-practice-banks.js`: generadores de los 36 ejercicios de cada misión (semilla fija: salen siempre los mismos)
   - `61-practice-ui.js`: pantalla de práctica
   - `50-reset.js`: botón de reiniciar
-- `build.py`: `python3 build.py` crea `dist/taller-algebra.html`, un solo archivo para compartir.
+- `build.py`: `python3 build.py` crea `dist/taller-algebra.html` y `dist/taller-calculo.html`, un solo archivo por taller para compartir.
+
+# Taller de Cálculo Integral (`calculo.html`)
+
+Los 9 temas de la guía del examen final de Matemática 2 (aplicaciones de la integral): área entre curvas, discos y arandelas, envolventes cilíndricas, secciones transversales, longitud de arco, superficie de revolución, valor promedio y RMS, trabajo y fuerza hidrostática. Cada tema trae un laboratorio interactivo (gráficas 2D que se arrastran y sólidos 3D que se giran), un ejercicio guiado con los problemas de la guía (los 13, con las respuestas de la clave) y una práctica de 36 ejercicios.
+
+- Sin librerías externas: el 3D es un motor propio sobre `<canvas>` (funciona sin internet y con doble clic).
+- Las respuestas aceptan expresiones: `32/3`, `4π` o `4pi`, `13π/45`, `155/√2`, `ln(√2+1)`, `1.04e5`, `117 600`.
+- Avance y XP propios (`taller-calculo-*` en localStorage), separados de Álgebra.
+
+Estructura en `js/calc/` (scripts clásicos, el orden de carga en `calculo.html` importa):
+- `00-core.js` utilidades, evaluador de respuestas, polinomios exactos, XP, menú y pestañas · `01-plot2d.js` gráficas 2D · `02-solid3d.js` motor 3D y sólidos de revolución · `03-guide.js` ejercicios guiados
+- `10-area.js` · `20-revolucion.js` (laboratorio compartido) · `21-discos.js` · `22-envolventes.js` · `23-secciones.js` · `30-arco.js` · `31-superficie.js` · `40-promedio.js` · `50-trabajo.js` · `51-hidro.js`
+- `60-banks.js` bancos de práctica (reutiliza `js/61-practice-ui.js`) · `99-init.js` arranque
 
 ## Para modificar
 - Cambiar cantidad o tipo de ejercicios: edita la función `bankXxx` en `60-practice-banks.js` (la lista `prBuild(r, [[cantidad, generador], ...])`).

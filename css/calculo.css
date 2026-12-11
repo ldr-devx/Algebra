@@ -1,0 +1,166 @@
+/* Taller de Cálculo Integral: misma base visual que el Taller de Álgebra (styles.css),
+   con piezas propias para laboratorios (canvas 2D/3D), controles, fórmulas y pasos guiados.
+   Dos temas: oscuro (predeterminado) y claro (html[data-theme="light"]).
+   Diseño ancho: aprovecha pantallas grandes (proyector, monitor) con letra y lienzos más grandes. */
+
+/* ---------- paleta ---------- */
+:root{
+  --violet:#a98bff; --water:#3b9eff;
+  --ink:#0c1017;          /* fondo de lienzos y campos */
+  --deep:#06080c;         /* fondo del voltímetro */
+  --okbg:#1d2a0e; --warnbg:#2a2210;
+  --shadow:#0009;
+}
+:root[data-theme="light"]{
+  --bg:#eef1f6; --panel:#ffffff; --panel2:#f1f4f9; --line:#c6cfdd;
+  --fg:#131a26; --muted:#566275;
+  --lime:#3f8a00; --lime-ink:#ffffff;
+  --cyan:#0a7fb3; --pink:#cf2f68; --amber:#b56a00; --violet:#6a48d4; --water:#2b7bd6;
+  --ink:#fbfcfe; --deep:#f3f6fb;
+  --okbg:#ebf6dc; --warnbg:#fff3dc;
+  --shadow:#18243426;
+  color-scheme:light;
+}
+
+/* ---------- tamaño general (más grande) ---------- */
+body{font-size:18px}
+.wrap{max-width:1680px;gap:26px}
+.brand h1{font-size:clamp(28px,4.2vw,50px)}
+.brand p{font-size:18px;max-width:80ch}
+.mhead h2{font-size:clamp(24px,3.2vw,40px)}
+.eyebrow{font-size:14px}
+.lede{font-size:clamp(18px,1.35vw,21px);max-width:88ch;line-height:1.55}
+.exam{font-size:15px}
+.tabs{gap:10px}
+.tab{font-size:clamp(13px,1vw,16px);padding:12px 16px;box-shadow:0 4px 0 var(--shadow)}
+.card{padding:clamp(16px,1.4vw,24px);border-radius:8px}
+.card>h3{font-size:clamp(14px,1vw,17px)}
+.btn{font-size:clamp(15px,1.05vw,17px);padding:11px 18px;box-shadow:0 3px 0 var(--shadow)}
+.btn:active:not([disabled]){box-shadow:0 1px 0 var(--shadow)}
+.btn.sm{font-size:14px;padding:7px 12px}
+.sub{font-size:15px}
+.mcard{box-shadow:0 4px 0 var(--shadow);padding:18px}
+.mcard .tt{font-size:20px} .mcard .st{font-size:13px} .mcard .cnt{font-size:13px}
+.menu{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.toast{border-color:var(--fg)}
+input[type=text],input[type=number],select{background:var(--ink)}
+.win{background:var(--okbg)} .ask{background:var(--warnbg)}
+/* práctica */
+.pr-q{font-size:clamp(18px,1.3vw,21px)}
+.pr-f{font-size:13px}
+.pr-f input{background:var(--ink);font-size:20px;width:min(260px,100%)}
+.pr-chip{font-size:13px;min-width:38px;height:34px}
+.practice .muted{font-size:15px}
+
+/* ---------- cabecera ---------- */
+.crumb{margin-bottom:6px;font:600 14px var(--f-mono)}
+.crumb a{color:var(--cyan);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.topright{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.topright .xp{width:260px}
+.theme-btn{white-space:nowrap}
+code{font:600 15px var(--f-mono);background:var(--ink);border:1px solid var(--line);padding:1px 6px;border-radius:3px}
+
+/* ---------- idea central del menú ---------- */
+.idea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.idea{grid-template-columns:minmax(0,1fr)}}
+.ic{background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--lime);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.ic:nth-child(2){border-left-color:var(--amber)} .ic:nth-child(3){border-left-color:var(--cyan)}
+.ic b{font-family:var(--f-display);font-weight:400;font-size:17px;letter-spacing:.05em;text-transform:uppercase}
+.ic span{color:var(--muted);font-size:17px}
+.howto{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;color:var(--fg)}
+
+/* ---------- laboratorio ---------- */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.lab:has(> .side){grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr)}   /* lienzo grande + panel de controles */
+.lab.tight{margin-top:14px;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr)}
+@media (max-width:900px){.lab,.lab:has(> .side),.lab.tight{grid-template-columns:minmax(0,1fr)}}
+.stage,.side{display:flex;flex-direction:column;gap:12px}
+.card.wide{width:100%}
+.ctlgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.ctlgrid>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media (max-width:900px){.ctlgrid{grid-template-columns:minmax(0,1fr)}}
+.cvw{width:100%;min-width:0;line-height:0}
+.cvw canvas{display:block;background:var(--ink);border:2px solid var(--line);border-radius:8px;max-width:100%;margin-inline:auto}
+.hint{color:var(--muted);font-size:15px;line-height:1.5}
+.k{font-weight:700} .k.pink{color:var(--pink)} .k.cyan{color:var(--cyan)}
+.cam{gap:8px}
+.btn[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan)}
+
+/* barra suma / exacto */
+.meter{display:flex;flex-direction:column;gap:3px}
+.meter span{font:600 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.meter .bar{margin-top:2px;height:14px;position:relative;overflow:hidden;border-radius:3px}
+.meter .bar>i{background:linear-gradient(90deg,var(--amber),var(--lime));max-width:100%}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 clamp(14px,1vw,16px) var(--f-body);padding:9px 14px;background:var(--panel2);color:var(--fg);border:2px solid var(--line);border-radius:999px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.mission>.chips{margin-top:-6px}
+
+/* deslizadores grandes (fáciles de usar con el dedo o en el proyector) */
+.ctl{display:flex;flex-direction:column;gap:6px;font:700 15px var(--f-body);color:var(--muted)}
+.ctl[hidden]{display:none}
+.rng{display:flex;align-items:center;gap:14px}
+.rng output{min-width:78px;text-align:right;font:700 17px var(--f-mono);color:var(--fg)}
+.rng input[type=range]{flex:1;min-width:0;height:34px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.rng input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:var(--line)}
+.rng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:var(--lime);border:4px solid var(--panel);box-shadow:0 0 0 2px var(--lime),0 2px 6px var(--shadow)}
+.rng input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:var(--line)}
+.rng input[type=range]::-moz-range-progress{height:10px;border-radius:6px;background:var(--lime)}
+.rng input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--lime);border:4px solid var(--panel);box-shadow:0 0 0 2px var(--lime)}
+.rng input[type=range]:focus-visible{outline:none}
+.rng input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--cyan)}
+
+/* lecturas */
+.kvs{display:flex;flex-direction:column;gap:8px;min-height:0;margin:0}
+.kv{display:flex;flex-direction:column;gap:2px;padding:9px 12px;background:var(--ink);border:1px solid var(--line);border-radius:6px}
+.kv span{font:600 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kv b{font:700 clamp(15px,1.1vw,18px) var(--f-mono);overflow-wrap:anywhere}
+.c-amber{color:var(--amber)} .c-lime{color:var(--lime)} .c-pink{color:var(--pink)} .c-cyan{color:var(--cyan)}
+
+/* fórmulas */
+.formula{border:2px dashed var(--line);border-radius:8px;padding:14px 16px;background:var(--panel2)}
+.formula .fx{font:600 clamp(19px,1.45vw,24px) var(--f-body);line-height:2.4;overflow-wrap:anywhere}
+.formula .sub{margin-top:4px;font-size:16px}
+.int{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;white-space:nowrap}
+.int .lim{display:inline-grid;grid-template-rows:auto auto auto;justify-items:center;line-height:1;margin-right:2px}
+.int .lim b{font:400 1.7em/0.9 'Times New Roman',serif;color:var(--cyan)}
+.int .lim i{font:600 .55em var(--f-mono);font-style:normal;color:var(--muted)}
+.int .ib{white-space:normal}
+.int .dd{font-style:italic;color:var(--muted)}
+.sq{white-space:nowrap} .sq span{border-top:1.5px solid currentColor;padding:0 2px}
+
+/* pasos guiados */
+.guide{border-color:var(--cyan)}
+.guide>h3{color:var(--cyan)!important}
+.gintro{color:var(--muted);margin-bottom:14px;max-width:90ch}
+.gsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:st}
+.gstep{counter-increment:st;position:relative;padding:14px 16px 14px 56px;background:var(--panel2);border:2px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:10px;animation:stepin .35s ease}
+.gstep::before{content:counter(st);position:absolute;left:14px;top:14px;width:30px;height:30px;display:grid;place-items:center;font:700 15px var(--f-mono);background:var(--ink);border:2px solid var(--line);border-radius:50%;color:var(--muted)}
+.gstep.done{border-color:var(--lime)}
+.gstep.done::before{content:"✓";background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.gstep .gt{max-width:96ch}
+.gstep .btn.g-go{align-self:flex-start}
+.g-after{padding:10px 12px;border-left:4px solid var(--lime);background:var(--okbg);border-radius:0 6px 6px 0;font-size:17px}
+.g-ask{align-items:flex-end}
+@keyframes stepin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gstep{animation:none}}
+
+/* RMS */
+.rms{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.rms{grid-template-columns:minmax(0,1fr)}}
+.rms-plots,.rms-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.meterbox{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px;background:var(--deep);border:3px solid var(--line);border-radius:12px;box-shadow:inset 0 0 22px var(--shadow)}
+.meterbox small{font:600 12px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.meterbox b{font:700 clamp(40px,3.4vw,56px) var(--f-mono);color:var(--amber)}
+
+/* hidrostática: manómetro */
+.hdw{display:grid;grid-template-columns:minmax(0,1fr) 66px;gap:12px;align-items:stretch}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gauge small{font:700 13px var(--f-mono);color:var(--muted)}
+.gauge .tube{flex:1;width:26px;min-height:180px;background:var(--ink);border:2px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+.gauge .tube i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,var(--water),var(--cyan));transition:height .25s}
+.gauge b{font:700 12px var(--f-mono);color:var(--cyan);text-align:center}
