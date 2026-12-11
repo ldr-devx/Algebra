@@ -2,7 +2,7 @@
 
 Talleres interactivos para entender los temas difíciles. En línea: https://ldr-devx.github.io/Algebra/
 
-- `index.html`: página de inicio (menú de cursos). Logo: `assets/salvavidas.svg`.
+- `index.html`: página de inicio (menú de cursos). Logo: `assets/salvavidas.png` (ícono de pestaña: `assets/favicon.png`).
 - `algebra.html`: Taller de Álgebra (antes era `index.html`; los enlaces viejos con `#mision` se redirigen solos).
 - `calculo.html`: Taller de Cálculo Integral.
 
